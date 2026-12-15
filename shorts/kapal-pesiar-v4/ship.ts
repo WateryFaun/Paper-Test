@@ -61,7 +61,7 @@ export function buildShip(): { g: THREE.Group; flags: THREE.Mesh[] } {
   for (let x = -DECK.x; x <= DECK.x; x += 1.15) cyl(g, MAT.metal, 0.03, 0.03, DECK.railY, [x, DECK.railY / 2, DECK.zFront - 0.2]);
 
   // ---- bangunan kabin: badan + 2 tingkat balkon kaca + atap ----
-  const cabZ = (BALCONY.frontZ + BALCONY.backZ) / 2 - 0.75, cabD = 3.1;
+  const cabD = 3.1, cabZ = BALCONY.backZ + 0.25 - cabD / 2; // muka dinding z=-5,65
   box(g, MAT.white, [13.4, 8.9, cabD], [0, 4.45, cabZ]);                 // badan utama
   box(g, MAT.cream, [13.8, 0.35, cabD + 0.5], [0, 9.05, cabZ]);          // atap
   box(g, MAT.teal, [13.8, 0.28, cabD + 0.5], [0, 8.82, cabZ]);
@@ -76,14 +76,14 @@ export function buildShip(): { g: THREE.Group; flags: THREE.Mesh[] } {
     // pintu kaca + jendela tiap kabin, pembatas antar balkon
     for (let i = 0; i < 6; i++) {
       const x = -5.5 + i * 2.2;
-      box(g, MAT.window, [1.15, 2.15, 0.08], [x, floorY + 1.12, BALCONY.frontZ + 0.06]);
-      box(g, MAT.teal, [1.3, 0.1, 0.1], [x, floorY + 2.24, BALCONY.frontZ + 0.06]);
+      box(g, MAT.window, [1.15, 2.15, 0.08], [x, floorY + 1.12, BALCONY.backZ + 0.31]);
+      box(g, MAT.teal, [1.3, 0.1, 0.1], [x, floorY + 2.24, BALCONY.backZ + 0.31]);
       if (i < 5) box(g, MAT.cream, [0.09, 1.5, 1.55], [x + 1.1, floorY + 0.75, BALCONY.frontZ - 0.78]);
     }
   }
   // jendela lantai dasar kabin (di belakang dek terbuka)
-  for (let i = 0; i < 7; i++) box(g, MAT.window, [1.3, 1.5, 0.08], [-5.7 + i * 1.9, 1.7, BALCONY.frontZ + 0.06]);
-  box(g, MAT.teal, [1.1, 2.3, 0.1], [0.1, 1.15, BALCONY.frontZ + 0.06]); // pintu tengah
+  for (let i = 0; i < 7; i++) box(g, MAT.window, [1.3, 1.5, 0.08], [-5.7 + i * 1.9, 1.7, BALCONY.backZ + 0.31]);
+  box(g, MAT.teal, [1.1, 2.3, 0.1], [0.1, 1.15, BALCONY.backZ + 0.31]); // pintu tengah
 
   // ---- cerobong besar di belakang atap ----
   cyl(g, MAT.white, FUNNEL.r, FUNNEL.r * 1.08, FUNNEL.h, [FUNNEL.at[0], FUNNEL.baseY + FUNNEL.h / 2, FUNNEL.at[2]], [0, 0, 0], 28);

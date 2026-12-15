@@ -10,7 +10,7 @@ export const m2D = (m: number) => m / D_SCALE;
 export type V3m = [number, number, number];
 
 // ---------- dek terbuka ----------
-export const DECK = { x: 6.9, zFront: 7.6, zBack: -4.6, railX: 6.75, railY: 1.08 };
+export const DECK = { x: 6.9, zFront: 7.6, zBack: -5.7, railX: 6.75, railY: 1.08 };
 /** meja makan utama (beat 1, kanan depan) */
 export const TABLE = { at: [3.25, 0, 2.15] as V3m, topY: 0.74, r: 0.58 };
 export const EATER_W_AT: V3m = [2.45, 0, 2.6];
@@ -31,7 +31,7 @@ export const UMBRELLA = { at: [-2.8, 0, -1.75] as V3m, topY: 2.6, r: 1.25 };
 /** kolam foreground kiri (terpotong tepi frame = lapis depan) */
 export const POOL = { at: [-4.35, 0, 5.1] as V3m, w: 2.9, d: 1.9, rimY: 0.34 };
 /** planter + lampu foreground kanan, sengaja dekat kamera */
-export const FG_PLANTER: V3m = [5.1, 0, 6.3];
+export const FG_PLANTER: V3m = [6.2, 0, 5.6];
 export const FG_LAMP: V3m = [-6.1, 0, 4.4];
 
 /** meja kafe belakang kanan di bawah awning */

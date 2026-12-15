@@ -85,7 +85,7 @@ export function buildProps(): THREE.Group {
   plate(g, [4.5, CAFE.topY + 0.03, -3.15], "#7a4a9e");
   // tanaman, lampu, foreground terpotong
   for (const p of PLANTERS) planter(g, p);
-  planter(g, FG_PLANTER, 1.5);
+  planter(g, FG_PLANTER, 1.1);
   for (const p of DECK_LAMPS) lamp(g, p);
   lamp(g, FG_LAMP, 3.1);
   // tumpukan handuk + peti di dekat kolam

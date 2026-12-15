@@ -14,7 +14,7 @@ import { D_SCALE, SEA_Y, ISLAND, SAILBOAT, type V3m } from "./layout";
 export type World = ReturnType<typeof mountWorld>;
 
 function island(): THREE.Group {
-  const g = new THREE.Group(); g.position.set(ISLAND[0], SEA_Y, ISLAND[2]);
+  const g = new THREE.Group(); g.position.set(ISLAND[0], 0, ISLAND[2]);
   sph(g, new THREE.MeshStandardMaterial({ color: "#3d8f5f", roughness: 0.9 }), 11, [0, -1.5, 0], [1.5, 0.42, 1]);
   sph(g, new THREE.MeshStandardMaterial({ color: "#57b368", roughness: 0.9 }), 7, [6, -0.5, 2], [1.3, 0.5, 1]);
   sph(g, new THREE.MeshStandardMaterial({ color: "#e8d9a8", roughness: 0.9 }), 11.5, [0, -2.6, 0], [1.55, 0.3, 1.05]);
@@ -26,7 +26,7 @@ function island(): THREE.Group {
   return g;
 }
 function sailboat(): THREE.Group {
-  const g = new THREE.Group(); g.position.set(SAILBOAT[0], SEA_Y, SAILBOAT[2]); g.rotation.y = -0.7;
+  const g = new THREE.Group(); g.position.set(SAILBOAT[0], 0, SAILBOAT[2]); g.rotation.y = -0.7;
   box(g, MAT.coral, [4.6, 0.9, 1.3], [0, 0.45, 0]);
   cyl(g, MAT.woodDark, 0.07, 0.09, 5.6, [0, 3.4, 0]);
   const sail = (pts: [number, number][], mat: THREE.Material) => {
@@ -56,7 +56,7 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
   gl.toneMappingExposure = 1.0; gl.localClippingEnabled = true;
   const L = mountLights(scene, gl);
   const root = new THREE.Group(); scene.add(root);
-  const sea = new Sea(root); sea.roll = 0.35; sea.mesh.position.y = SEA_Y;
+  const sea = new Sea(root); sea.roll = 0.35;
   const ship = buildShip();
   const deck = new THREE.Group(); deck.add(ship.g); deck.add(buildProps());
   root.add(deck);
@@ -74,7 +74,7 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
     /** kapal mengapung pelan; panggil sebelum menempatkan kamera ruang dek */
     float: (F: number) => {
       const t = 3 + F / 30, f = sea.floatHull(0, 0, 0, 26, 14, t);
-      deck.position.set(0, f.y * 0.35, 0);
+      deck.position.set(0, -SEA_Y + f.y * 0.35, 0);
       deck.rotation.set(f.rx * 0.5, 0, f.rz * 0.5, "YXZ");
       root.updateMatrixWorld(true);
     },
@@ -86,7 +86,7 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
       sea.update(t, cam, { ...DAY.sea, sun: L.sunDir, sunCol: DAY.warm });
       // bunting berkibar, perahu & camar hidup
       ship.flags.forEach((fl, i) => { fl.rotation.y = 0.5 * Math.sin(t * 3.1 + i * 0.9); });
-      boat.position.y = SEA_Y + sea.height(SAILBOAT[0], SAILBOAT[2], t) * 0.8;
+      boat.position.y = sea.height(SAILBOAT[0], SAILBOAT[2], t) * 0.8;
       boat.rotation.z = 0.05 * Math.sin(t * 0.9);
       boat.position.x = SAILBOAT[0] - (F / 30) * 0.55;
       gulls.forEach((gu, i) => {
