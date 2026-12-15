@@ -111,7 +111,7 @@ export function loungerMPose(f: number): Pose3 {
   const handR = mix3(mix3(restR, glass, reach), mouth, lift);
   handR[1] += 0.2 * Math.sin(lift * Math.PI); handR[2] += 0.18 * Math.sin(lift * Math.PI);
   const handL = local(hips0, 0.1, -0.7, 0.4, 0.3); // tangan di sandaran tangan bangku
-  let face = f >= 196 ? { eyes: "arc", mouth: "laugh", mouthOpen: 0.7, brows: { ang: 0.18, height: 0.08 }, eyesY: 0.0 } : faceChange(
+  let face: Face = f >= 196 ? { eyes: "arc", mouth: "laugh", mouthOpen: 0.7, brows: { ang: 0.18, height: 0.08 }, eyesY: 0.0 } : faceChange(
     { eyes: "O", mouth: "smile", brows: { ang: 0.08, height: 0.03 }, eyesY: 0.06 },
     { eyes: "arc", mouth: "o", mouthOpen: 0.65, brows: { ang: 0.16, height: 0.07 }, eyesY: 0.1 }, lift);
   face = { ...face, blink: blinkAt(f, [70, 206, 284]) };
@@ -142,7 +142,7 @@ const WTO: [number, number] = [m2D(WAITER_TO[0]), m2D(WAITER_TO[2])];
 const WHEADING = Math.atan2(WTO[0] - WFROM[0], WTO[1] - WFROM[1]);
 const WSTEPS = 24;
 const WSTRIDE = (Math.hypot(WTO[0] - WFROM[0], WTO[1] - WFROM[1]) - 0.07) / (WSTEPS - 1);
-export const WAITER_WALK: StepPlan = { f0: 4, origin: WFROM, heading: WHEADING, L: WSTRIDE, width: 0.17, steps: WSTEPS, height: 1.21, drop: 0.1 };
+export const WAITER_WALK: StepPlan = { f0: 18, origin: WFROM, heading: WHEADING, L: WSTRIDE, width: 0.17, steps: WSTEPS, height: 1.21, drop: 0.1 };
 export function waiterPose(f: number): Pose3 {
   const w = stepWalk(WAITER_WALK, f), turn = WHEADING + 0.55; // badan miring ke kamera, jalan ke -x
   const handL = local(w.hips, turn, -0.58, 1.52, 0.34); // nampan tinggi di atas kepala tamu duduk // nampan terangkat di tangan kiri

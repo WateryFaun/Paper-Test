@@ -26,7 +26,7 @@ export const LOUNGE_B = { at: [-2.05, 0, -0.75] as V3m, seatY: 0.42, w: 0.75 };
 export const SIDE_TABLE = { at: [-3.98, 0, -0.38] as V3m, topY: 0.58, r: 0.24 };
 export const glassAt = (): V3m => [-3.82, SIDE_TABLE.topY + 0.09, -0.27];
 export const bookAt = (): V3m => [LOUNGE_B.at[0], 0.7, LOUNGE_B.at[2]];
-export const UMBRELLA = { at: [-1.45, 0, -1.6] as V3m, topY: 2.8, r: 1.45 }; // tiang di sisi, kanopi meneduhi dua bangku (matahari dari kanan)
+export const UMBRELLA = { at: [-1.75, 0, -1.75] as V3m, topY: 2.8, r: 1.3 }; // tiang di sisi, kanopi meneduhi dua bangku (matahari dari kanan)
 
 /** kolam foreground kiri (terpotong tepi frame = lapis depan) */
 export const POOL = { at: [-3.7, 0, 5.5] as V3m, w: 3.4, d: 2.1, rimY: 0.34 };
@@ -104,9 +104,9 @@ const KEYS: { f: number; pos: V3m; target: V3m; fov: number }[] = [
   { f: 62,  pos: [1.1, 1.82, 5.75],  target: [2.85, 0.97, 2.35], fov: 45 },
   { f: 80,  pos: [1.55, 1.9, 5.55],  target: [3.72, 1.0, 1.95],  fov: 45 },
   { f: 94,  pos: [1.8, 2.05, 6.1],   target: [2.5, 0.98, 1.02], fov: 42 },
-  { f: 110, pos: [1.7, 2.2, 6.9],   target: [1.35, 0.95, 0.35], fov: 40 },
-  { f: 126, pos: [0.85, 1.95, 5.1],  target: [0.45, 0.95, -0.15], fov: 44 },
-  { f: 136, pos: [0.1, 1.86, 4.15],  target: [0.05, 0.95, -0.25], fov: 46 },
+  { f: 110, pos: [1.7, 2.2, 6.9],   target: [2.0, 0.95, 0.5], fov: 40 },
+  { f: 126, pos: [0.85, 1.95, 5.1],  target: [1.25, 0.95, 0.2], fov: 44 },
+  { f: 136, pos: [0.1, 1.86, 4.15],  target: [0.55, 0.95, -0.05], fov: 46 },
   { f: 152, pos: [-0.55, 1.88, 3.9], target: [-0.65, 0.95, -0.45], fov: 46 },
   { f: 166, pos: [-0.9, 1.85, 3.8],  target: [-2.0, 0.92, -0.65], fov: 45 },
   { f: 182, pos: [-0.8, 1.95, 4.2], target: [-2.45, 0.98, -0.65], fov: 46 },

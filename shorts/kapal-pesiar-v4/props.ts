@@ -76,7 +76,7 @@ export function buildProps(): THREE.Group {
   roundTable(g, SIDE_TABLE.at, SIDE_TABLE.topY, SIDE_TABLE.r);
   cyl(g, MAT.woodDark, 0.045, 0.055, UMBRELLA.topY, [UMBRELLA.at[0], UMBRELLA.topY / 2, UMBRELLA.at[2]]);
   const arm = cyl(g, MAT.woodDark, 0.035, 0.035, 1.5, [UMBRELLA.at[0] - 0.62, UMBRELLA.topY + 0.08, UMBRELLA.at[2] + 0.2], [0, 0, Math.PI / 2 - 0.18]);
-  const UC: V3m = [-3.15, UMBRELLA.topY + 0.3, -1.25]; // kanopi di atas dua bangku, bayangannya jatuh ke bangku
+  const UC: V3m = [-3.55, UMBRELLA.topY + 0.3, -1.55]; // kanopi di atas dua bangku, bayangannya jatuh ke bangku
   const umb = cyl(g, MAT.coral, 0.07, UMBRELLA.r, 0.46, UC, [0, 0, 0], 12);
   umb.rotation.z = 0.14;
   const umb2 = cyl(g, MAT.white, 0.06, UMBRELLA.r * 0.58, 0.34, [UC[0] + 0.1, UC[1] + 0.2, UC[2]], [0, 0, 0], 12);
