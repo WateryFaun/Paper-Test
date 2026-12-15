@@ -2,10 +2,10 @@
 // Tiap karakter 2-4 bentuk warna besar terbaca di ukuran HP: topi/rambut + pakaian.
 import type { Style3 } from "../../kit/character/build";
 
-const SKIN = "#FFF3E3";
+const SKIN = "#FFFBF2";
 const base = (seed: number): Style3 => ({
   stripeA: "#3a3f52", stripeB: "#f6ecd8", bandana: "#8a5a33", dots: "#f6ecd8",
-  skin: SKIN, skinShade: [0.92, 0.86, 0.95], seed,
+  skin: SKIN, skinShade: [0.99, 0.94, 0.92], seed,
 });
 const dress = (color: string, band: string): Style3["clothes"] => [
   { t: "plain", color }, { t: "band", s0: 0.3, s1: 0.5, color: band },

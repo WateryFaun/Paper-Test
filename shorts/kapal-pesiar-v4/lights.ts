@@ -6,15 +6,15 @@ import { palette, mountLight, paintedSky, fog, type Light } from "../../kit/ligh
 import type { SeaColors } from "../../kit/sea";
 
 export const DAY = {
-  sun: [0.55, 0.85, 0.45] as [number, number, number],
-  strength: 3.4, fill: 0.65, warm: "#ffe3b8", soft: 1.6,
-  skyCol: "#dbe6fa", groundCol: "#f3dcbc",
-  skyTop: "#2f7fd6", horizon: "#d8eef7", halo: 0.45,
+  sun: [0.68, 0.78, 0.14] as [number, number, number],
+  strength: 3.3, fill: 0.9, warm: "#ffe3b8", soft: 1.6,
+  skyCol: "#cfe6ff", groundCol: "#ffe2ba",
+  skyTop: "#276fd2", horizon: "#e2f2f2", halo: 0.45,
   fog: [90, 900] as [number, number],
-  sea: { near: "#0a93ac", far: "#22bcc6", crest: "#5fe6e0", sky: "#3aa4e4", horizon: "#a6e6ea",
+  sea: { near: "#06779c", far: "#0d9db4", crest: "#86ece2", sky: "#2f96dc", horizon: "#a6e6ea",
     foam: "#ffffff", stroke: 1, sunGlint: 0.7, fog: "#c4e6ee", fogD: [220, 1600], warm: 0.1 } as SeaColors,
-  character: { shadow: "#2e3a78", shadowStrength: 0.55, shadowLength: 1.3,
-    color: "#ffd6b0", ambient: "#b8a6cc" },
+  character: { shadow: "#33427e", shadowStrength: 0.45, shadowLength: 1.45,
+    color: "#ffe4c2", ambient: "#dbe7f5" },
 };
 
 export type Lights = { light: Light; sunDir: THREE.Vector3 };

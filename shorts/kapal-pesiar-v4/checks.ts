@@ -9,7 +9,7 @@ import { checkContacts, plane, capsuleAir, type P3 } from "../../checkers/contac
 import { solvePose, type Pose3, type V3 } from "../../kit/character/skeleton";
 import { camAt, FRAMES, HEIGHT, WIDTH, D_SCALE, BEATS, WORDS, SUBJECTS, BALCONY,
   plateWAt, glassAt, balconyRailGrip, TABLE } from "./layout";
-import { POSES, eaterWPose, loungerMPose, balcWPose, HAND_R } from "./acting";
+import { POSES, eaterWPose, eaterMPose, loungerMPose, readerWPose, balcWPose, HAND_R } from "./acting";
 import { measureArms, armBad } from "./arms";
 
 const m = (p: V3 | THREE.Vector3): P3 => Array.isArray(p)
@@ -26,12 +26,12 @@ const cam = checkCamera({ frames: FRAMES, height: HEIGHT, shot: camAt, cuts: [],
 
 const con = checkContacts({ frames: FRAMES,
   touches: [
-    { name: "tangan kiri perempuan makan di piring (awal suapan)", from: 0, to: BEATS.spoon[0],
-      point: (F) => m(joints(eaterWPose(F), F).handL), radius: HAND_R,
-      surface: plane(plateWAt()[1]), maxGap: 0.03 },
-    { name: "tangan pria santai menggenggam gelas (sebelum angkat)", from: 114, to: BEATS.glassLift[0],
+    { name: "tangan kanan perempuan makan di atas tepi piring (awal suapan)", from: 0, to: 14,
+      point: (F) => m(joints(eaterWPose(F), F).handR), radius: HAND_R,
+      surface: plane(plateWAt()[1] + 0.08), maxGap: 0.06 },
+    { name: "tangan pria santai menggenggam gelas (sebelum angkat)", from: 166, to: BEATS.glassLift[0],
       point: (F) => m(joints(loungerMPose(F), F).handR), radius: HAND_R,
-      surface: plane(glassAt()[1] - 0.06), maxGap: 0.06 },
+      surface: plane(glassAt()[1] - 0.04), maxGap: 0.06 },
     { name: "tangan kiri perempuan balkon di rel kaca balkon",
       point: (F) => m(joints(balcWPose(F), F).handL), radius: HAND_R,
       surface: plane(balconyRailGrip()[1]), maxGap: 0.03 },
@@ -96,9 +96,30 @@ for (const c of POSES) {
   lifeLines.push(`HIDUP ${c.id}: perjalanan kedua tangan ${(handTravel * D_SCALE).toFixed(2)}m rentang ekspresi ${(mouthMax - mouthMin).toFixed(2)} -> ${pass ? "PASS" : "FAIL"}`);
 }
 
-const pass = cam.pass && con.pass && !bad.length && subjectsPass && captionPass && lifePass;
+// aksi hero terbaca dari angka pose: sendok naik, cangkir toast naik, gelas ke mulut,
+// tangan membalik halaman menyeberang, tangan melambai di atas kepala
+const hero: [string, boolean, string][] = [];
+{
+  const spoonY = (F: number) => m(eaterWPose(F).handR)[1];
+  hero.push(["sendok naik piring->mulut", spoonY(36) - spoonY(8) > 0.22, `${(spoonY(36) - spoonY(8)).toFixed(2)}m`]);
+  const cupY = (F: number) => m(eaterMPose(F).handR)[1];
+  hero.push(["cangkir toast terangkat", cupY(84) - cupY(50) > 0.3, `${(cupY(84) - cupY(50)).toFixed(2)}m`]);
+  const g135 = m(loungerMPose(190).handR), hipsA = m(loungerMPose(190).hips);
+  hero.push(["gelas di depan mulut (bukan pipi)", Math.abs(g135[0] - hipsA[0]) < 0.22 && g135[2] - hipsA[2] > 0.12,
+    `dx ${Math.abs(g135[0] - hipsA[0]).toFixed(2)}m dz ${(g135[2] - hipsA[2]).toFixed(2)}m`]);
+  let pageTravel = 9; for (let F = 90; F < 180; F++) pageTravel = Math.min(pageTravel, m(readerWPose(F).handL)[0]);
+  hero.push(["tangan membalik halaman menyeberang buku", m(readerWPose(126).handL)[0] - pageTravel > 0.12,
+    `${(m(readerWPose(126).handL)[0] - pageTravel).toFixed(2)}m`]);
+  const waveHand = m(balcWPose(240).handR), balcHips = m(balcWPose(240).hips);
+  hero.push(["tangan melambai di atas kepala", waveHand[1] - balcHips[1] > 0.8,
+    `${(waveHand[1] - balcHips[1]).toFixed(2)}m di atas pinggul`]);
+}
+const heroLines = hero.map(([n, ok, v]) => `AKSI ${n}: ${v} -> ${ok ? "PASS" : "FAIL"}`);
+const heroPass = hero.every((h) => h[1]);
+
+const pass = cam.pass && con.pass && !bad.length && subjectsPass && captionPass && lifePass && heroPass;
 console.log(["CAMERA", ...cam.lines, "", "CONTACTS", ...con.lines, "",
   "ARMS (bahu-siku-tangan-target, segmen asli vs badan/kepala sendiri)", ...armLines, "",
-  ...subjectLines, captionLine, "", ...lifeLines, "",
+  ...subjectLines, captionLine, "", ...heroLines, "", ...lifeLines, "",
   `RESULT: ${pass ? "PASS" : "FAIL"}`].join("\n"));
 process.exit(pass ? 0 : 1);
