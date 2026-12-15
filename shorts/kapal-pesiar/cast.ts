@@ -64,4 +64,16 @@ export const BALC_KID: CastMember = { id: "anak-balkon",
   style: { ...base(410), width: 0.9, size: 0.8, clothes: shirt("#f2762e"), hat: null, hair: { color: "#241a12", theta: 0.72 } },
   face: { eyes: "arc", mouth: "laugh", mouthOpen: 0.6, brows: { ang: 0.14, height: 0.07 }, eyesY: 0.02 } };
 
-export const CAST = [EATER_W, EATER_M, LOUNGER_M, READER_W, WAITER, KID, RAIL_W, BALC_W, BALC_M, BALC_KID];
+export const TABLE2_W: CastMember = { id: "perempuan-meja2",
+  style: { ...base(411), width: 1.0, clothes: dress("#2e9e5b", "#ffffff"), hat: null, hair: { color: "#1c1410", theta: 0.76 } },
+  face: { eyes: "arc", mouth: "laugh", mouthOpen: 0.6, brows: { ang: 0.14, height: 0.06 }, eyesY: 0.02 } };
+export const TABLE2_M: CastMember = { id: "pria-meja2",
+  style: { ...base(412), width: 1.06, clothes: shirt("#e85d4a"), hat: { t: "straw", color: "#eed9a8", band: "#27409a" }, hair: { color: "#3a2c20", theta: 0.7 } },
+  face: { eyes: "O", mouth: "smile", brows: { ang: 0.1, height: 0.04 }, eyesY: 0.02 } };
+export const BALC2_W: CastMember = { id: "perempuan-balkon2",
+  style: { ...base(413), width: 0.98, clothes: dress("#f2b92e", "#e85d4a"), hat: null, hair: { color: "#5a3a22", theta: 0.78 } },
+  face: { eyes: "arc", mouth: "smile", brows: null, eyesY: 0.02 } };
+export const BALC2_M: CastMember = { id: "pria-balkon2",
+  style: { ...base(414), width: 1.08, clothes: shirt("#ffffff", "#1f7a8c"), hat: null, hair: { color: "#241a12", theta: 0.68 } },
+  face: { eyes: "moon", lid: 0.45, mouth: "smile", brows: { ang: 0.07, height: 0.03 }, eyesY: 0.03 } };
+export const CAST = [EATER_W, EATER_M, LOUNGER_M, READER_W, WAITER, KID, RAIL_W, BALC_W, BALC_M, BALC_KID, TABLE2_W, TABLE2_M, BALC2_W, BALC2_M];

@@ -11,30 +11,30 @@ export type V3m = [number, number, number];
 
 // ---------- tanda di dek (m) ----------
 /** meja makan bundar kiri depan; pasangan duduk menghadap kamera dan satu sama lain */
-export const TABLE = { at: [-1.7, 0, 1.3] as V3m, topY: 0.74, r: 0.55 };
+export const TABLE = { at: [-4.3, 0, 1.6] as V3m, topY: 0.74, r: 0.55 };
 /** piring perempuan di atas meja, dekat sisi kameranya; titik sentuh sendok dari fungsi ini */
 export const plateAt = (): V3m => [TABLE.at[0] - 0.18, TABLE.topY + 0.03, TABLE.at[2] + 0.22];
 export const plate2At = (): V3m => [TABLE.at[0] + 0.24, TABLE.topY + 0.03, TABLE.at[2] - 0.05];
-export const EATER_W_AT: V3m = [-2.25, 0, 1.55];   // duduk kursi kiri meja
-export const EATER_M_AT: V3m = [-1.05, 0, 0.95];   // duduk kursi kanan meja
+export const EATER_W_AT: V3m = [-4.9, 0, 1.9];   // duduk kursi kiri meja
+export const EATER_M_AT: V3m = [-3.7, 0, 1.2];   // duduk kursi kanan meja
 export const SEAT_Y = 0.46;
 
 /** bangku santai kanan tengah, sandaran miring ke belakang (-z), kaki ke kamera */
-export const LOUNGER = { at: [1.9, 0, -0.4] as V3m, seatY: 0.42, backTilt: 0.62 };
-export const LOUNGER2 = { at: [3.15, 0, -0.55] as V3m, seatY: 0.42, backTilt: 0.62 };
+export const LOUNGER = { at: [-4.1, 0, -1.9] as V3m, seatY: 0.42, backTilt: 0.62 };
+export const LOUNGER2 = { at: [-2.75, 0, -2.1] as V3m, seatY: 0.42, backTilt: 0.62 };
 /** meja kecil di antara dua bangku; gelas pria santai di atasnya, titik genggam dari fungsi ini */
-export const SIDE_TABLE = { at: [2.53, 0, -0.42] as V3m, topY: 0.62 };
+export const SIDE_TABLE = { at: [-3.42, 0, -1.95] as V3m, topY: 0.62 };
 export const glassAt = (): V3m => [SIDE_TABLE.at[0] - 0.08, SIDE_TABLE.topY + 0.09, SIDE_TABLE.at[2] + 0.05];
 export const bookAt = (): V3m => [LOUNGER2.at[0] - 0.05, 0.78, LOUNGER2.at[2] + 0.28];
 
 /** payung dek di belakang bangku santai */
-export const UMBRELLA = { at: [2.5, 0, -1.25] as V3m, topY: 2.35, r: 1.35 };
+export const UMBRELLA = { at: [-3.45, 0, -2.95] as V3m, topY: 2.35, r: 1.35 };
 /** kolam kecil kanan depan */
 export const POOL = { at: [3.4, 0, 2.6] as V3m, w: 2.2, d: 1.5, rimY: 0.32 };
 /** pagar dek kedua sisi */
 export const RAIL_X = 6.4, RAIL_Y = 1.05;
-export const KID_AT: V3m = [-4.6, 0, -1.6];
-export const RAIL_W_AT: V3m = [4.7, 0, -2.2];
+export const KID_AT: V3m = [4.7, 0, -2.2];
+export const RAIL_W_AT: V3m = [-5.3, 0, -3.9];
 /** pelayan berjalan melintasi dek tengah membawa nampan */
 export const WAITER_FROM: V3m = [3.6, 0, -3.4], WAITER_TO: V3m = [-3.4, 0, -3.1];
 export const trayAt = (hips: V3m): V3m => [hips[0] + 0.32, hips[1] + 0.62, hips[2] + 0.18];
@@ -72,16 +72,16 @@ export const WORDS = [
 // zoom in tepat ke yang dibahas -> ditahan -> zoom out berpindah ke pelaku berikutnya.
 export type Shot = { pos: V3m; target: V3m; fov: number; roll: number };
 const KEYS: { f: number; pos: V3m; target: V3m; fov: number }[] = [
-  { f: 0,   pos: [-0.2, 1.9, 6.2],  target: [-1.55, 1.1, 1.3],  fov: 50 },
-  { f: 38,  pos: [-0.45, 1.65, 5.0], target: [-1.68, 1.05, 1.35], fov: 46 },
-  { f: 78,  pos: [-0.3, 1.6, 4.7],  target: [-1.65, 1.1, 1.3],  fov: 45 },
-  { f: 95,  pos: [0.85, 1.8, 4.15], target: [1.45, 1.0, -0.1],      fov: 48 },
-  { f: 140, pos: [2.55, 1.55, 2.9], target: [1.95, 0.85, -0.35], fov: 45 },
-  { f: 185, pos: [2.45, 1.7, 2.7],  target: [2.6, 1.1, -0.8],   fov: 47 },
-  { f: 215, pos: [3.6, 2.3, 1.6],   target: [4.55, 1.45, -2.1], fov: 46 },
-  { f: 245, pos: [1.6, 4.3, -1.0],  target: [0.9, 4.05, -6.4],  fov: 43 },
-  { f: 275, pos: [1.5, 4.25, -1.15], target: [0.9, 4.0, -6.4],  fov: 42 },
-  { f: 299, pos: [1.7, 4.1, -0.4],  target: [0.7, 3.6, -6.2],   fov: 46 },
+  { f: 0,   pos: [-1.5, 1.95, 6.1], target: [-4.55, 1.1, 1.6],  fov: 50 },
+  { f: 38,  pos: [-2.0, 1.7, 5.0],  target: [-4.6, 1.05, 1.65], fov: 46 },
+  { f: 78,  pos: [-2.15, 1.65, 4.7], target: [-4.6, 1.1, 1.6],  fov: 45 },
+  { f: 95,  pos: [-1.95, 1.8, 2.15], target: [-3.95, 1.0, -1.5],  fov: 48 },
+  { f: 140, pos: [-1.95, 1.55, 0.85], target: [-4.05, 0.85, -1.85], fov: 45 },
+  { f: 185, pos: [-2.2, 1.85, 0.9],  target: [-4.6, 1.25, -3.2],  fov: 47 },
+  { f: 215, pos: [-2.7, 2.3, -0.7],  target: [-5.15, 1.45, -3.8], fov: 46 },
+  { f: 245, pos: [1.7, 4.3, -2.3],  target: [0.9, 4.05, -6.4],  fov: 43 },
+  { f: 275, pos: [1.6, 4.25, -2.45], target: [0.9, 4.0, -6.4],  fov: 42 },
+  { f: 299, pos: [1.85, 4.05, -1.7], target: [0.75, 3.7, -6.2], fov: 46 },
 ];
 const smooth = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 const lerp3 = (a: V3m, b: V3m, t: number): V3m => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];

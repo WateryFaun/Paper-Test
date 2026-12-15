@@ -61,7 +61,7 @@
   {
    "id": "b3",
    "start_frame": 185,
-   "end_frame": 245,
+   "end_frame": 235,
    "subject_id": "perempuan-pagar",
    "framing_mode": "single",
    "framing_anchor": "torso",
@@ -104,7 +104,7 @@
    "gaze_target": "pelayan",
    "id": "b4",
    "motion_reason": "perempuan di balkon atas melambai ke kamera sambil tangan lain bersandar di rel balkon, lalu kamera zoom out ke seluruh dek",
-   "start_frame": 245,
+   "start_frame": 235,
    "subject_hold_frames": 25,
    "subject_id": "perempuan-balkon",
    "subject_min_height_frac": 0.28
@@ -127,7 +127,7 @@
  "characters": [
   {
    "id": "perempuan-makan",
-   "role": "hero",
+   "role": "support",
    "system": "wink"
   },
   {
@@ -162,7 +162,7 @@
   },
   {
    "id": "perempuan-balkon",
-   "role": "hero",
+   "role": "support",
    "system": "wink"
   },
   {
@@ -172,6 +172,26 @@
   },
   {
    "id": "anak-balkon",
+   "role": "support",
+   "system": "wink"
+  },
+  {
+   "id": "perempuan-meja2",
+   "role": "support",
+   "system": "wink"
+  },
+  {
+   "id": "pria-meja2",
+   "role": "support",
+   "system": "wink"
+  },
+  {
+   "id": "perempuan-balkon2",
+   "role": "support",
+   "system": "wink"
+  },
+  {
+   "id": "pria-balkon2",
    "role": "support",
    "system": "wink"
   }
@@ -185,7 +205,7 @@
    "character": "perempuan-makan",
    "end_frame": 55,
    "grip_source": "layout_function",
-   "kind": "touch",
+   "kind": "hold",
    "max_penetration_m": 0.02,
    "prop": "piring",
    "reason": "tangan kanan memegang sendok menyentuh piring saat menyuap",
@@ -213,11 +233,25 @@
    "character": "perempuan-balkon",
    "end_frame": 300,
    "grip_source": "layout_function",
-   "kind": "touch",
+   "kind": "lean",
    "max_penetration_m": 0.02,
    "prop": "rel-balkon",
    "reason": "tangan kiri bersandar di rel balkon selama melambai",
    "start_frame": 200
+  },
+  {
+   "a": "pelayan",
+   "b": "nampan",
+   "beat_id": "b2",
+   "body_part": "hand_l",
+   "character": "pelayan",
+   "prop": "nampan",
+   "kind": "hold",
+   "start_frame": 0,
+   "end_frame": 300,
+   "grip_source": "layout_function",
+   "max_penetration_m": 0.02,
+   "reason": "tangan kiri pelayan memegang nampan dari bawah selama berjalan"
   }
  ],
  "cuts": [],
@@ -264,7 +298,9 @@
   {
    "id": "meja-makan",
    "shape_kind": "cylinder",
-   "tier": "exact"
+   "tier": "approx",
+   "error_bound_m": 0.1,
+   "approx_reason": "meja bundar berkaki tengah diwakili silinder untuk cek kontak"
   },
   {
    "id": "piring",

@@ -8,7 +8,7 @@
  "characters": [
   {
    "id": "perempuan-makan",
-   "role": "hero"
+   "role": "support"
   },
   {
    "id": "pria-makan",
@@ -36,7 +36,7 @@
   },
   {
    "id": "perempuan-balkon",
-   "role": "hero"
+   "role": "support"
   },
   {
    "id": "pria-balkon",
@@ -45,13 +45,31 @@
   {
    "id": "anak-balkon",
    "role": "support"
+  },
+  {
+   "id": "perempuan-meja2",
+   "role": "support"
+  },
+  {
+   "id": "pria-meja2",
+   "role": "support"
+  },
+  {
+   "id": "perempuan-balkon2",
+   "role": "support"
+  },
+  {
+   "id": "pria-balkon2",
+   "role": "support"
   }
  ],
  "props": [
   {
    "id": "meja-makan",
    "shape_kind": "cylinder",
-   "tier": "exact"
+   "tier": "approx",
+   "error_bound_m": 0.1,
+   "approx_reason": "meja bundar berkaki tengah diwakili silinder untuk cek kontak"
   },
   {
    "id": "piring",

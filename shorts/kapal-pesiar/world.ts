@@ -26,6 +26,7 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
   ship.add(buildCruiseShip());
   // props dek dari angka layout yang sama
   ship.add(tableSet());
+  const table2 = tableSet(); table2.position.set(7.05, 0, -5.35); ship.add(table2);
   ship.add(lounger(LOUNGER.at, "#2fb9d8"));
   ship.add(lounger(LOUNGER2.at, "#e85d4a"));
   ship.add(sideTable(), umbrella(), pool(), deckLamp(LAMP_L), deckLamp(LAMP_R));
@@ -55,15 +56,15 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
       INK.color.set("#24120a");
       // gelas: meja kecil -> mulut pria santai -> meja lagi
       const lift = ramp(F, BEATS.glassLift[0], BEATS.glassLift[1]) * (1 - ramp(F, BEATS.glassDown[0], BEATS.glassDown[1]));
-      const gp = mix3(glassAt(), [1.97, 1.22, -0.14], lift);
+      const gp = mix3(glassAt(), [-3.98, 1.22, -1.62], lift);
       glass.position.set(gp[0], gp[1], gp[2]); glass.rotation.z = -0.5 * lift;
       // sendok: piring -> mulut perempuan makan
       const spk = ramp(F, BEATS.eatSpoon[0], BEATS.eatSpoon[1]) * (1 - ramp(F, 66, 88));
-      const spp = mix3(plateAt(), [-2.08, 1.24, 1.86], spk);
+      const spp = mix3(plateAt(), [-4.72, 1.24, 2.16], spk);
       sp.position.set(spp[0], spp[1] + 0.05, spp[2]);
       // nampan mengikuti tangan kiri pelayan
       const w = stepWalk(WAITER_WALK, F);
-      tr.position.set(w.hips[0] * D_SCALE - 0.28, w.hips[1] * D_SCALE + 0.56, w.hips[2] * D_SCALE + 0.16);
+      tr.position.set(w.hips[0] * D_SCALE - 0.38, w.hips[1] * D_SCALE + 0.52, w.hips[2] * D_SCALE + 0.34);
       return { ...e, night: 0 };
     },
     siteLight: (group: THREE.Object3D, e: { character: { color: string; ambient: string }; night: number }) => {

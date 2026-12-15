@@ -59,11 +59,11 @@ const propPos = (F: number): Record<string, number[]> => {
   return {
     "meja-makan": [TABLE.at[0], TABLE.topY / 2, TABLE.at[2]],
     "piring": plateAt(),
-    "gelas-santai": mix3(glassAt(), [1.97, 1.22, -0.14], lift),
+    "gelas-santai": mix3(glassAt(), [-3.98, 1.22, -1.62], lift),
     "bangku-santai": [LOUNGER.at[0], 0.45, LOUNGER.at[2]],
     "bangku-baca": [LOUNGER2.at[0], 0.45, LOUNGER2.at[2]],
     "payung": [UMBRELLA.at[0], UMBRELLA.topY, UMBRELLA.at[2]],
-    "nampan": [w.hips[0] * D_SCALE - 0.28, w.hips[1] * D_SCALE + 0.56, w.hips[2] * D_SCALE + 0.16],
+    "nampan": [w.hips[0] * D_SCALE - 0.38, w.hips[1] * D_SCALE + 0.52, w.hips[2] * D_SCALE + 0.34],
     "pagar-kiri": [-RAIL_X, 0.55, -1.4], "pagar-kanan": [RAIL_X, 0.55, -1.4],
     "rel-balkon": [0, BALCONY.railY, BALCONY.frontZ + 0.42],
     "corong": FUNNEL.at, "lampu-kiri": [LAMP_L[0], 1.3, LAMP_L[2]], "lampu-kanan": [LAMP_R[0], 1.3, LAMP_R[2]],
@@ -71,7 +71,7 @@ const propPos = (F: number): Record<string, number[]> => {
   };
 };
 const PROP_SHAPES: Record<string, object> = {
-  "meja-makan": { tier: "exact", shape: { kind: "cylinder", radius: TABLE.r, size: [1.1, TABLE.topY, 1.1] } },
+  "meja-makan": { tier: "approx", error_bound_m: 0.1, approx_reason: "meja bundar berkaki tengah diwakili silinder untuk cek kontak", shape: { kind: "cylinder", radius: TABLE.r, size: [1.1, TABLE.topY, 1.1] } },
   "piring": { tier: "exact", shape: { kind: "cylinder", radius: 0.16, size: [0.32, 0.03, 0.32] } },
   "gelas-santai": { tier: "exact", shape: { kind: "cylinder", radius: 0.045, size: [0.09, 0.16, 0.09] } },
   "bangku-santai": { tier: "approx", error_bound_m: 0.15, approx_reason: "bangku santai miring diwakili kotak miring untuk cek kontak", shape: { kind: "box", size: [0.66, 0.9, 1.9] } },

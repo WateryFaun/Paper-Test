@@ -1,0 +1,1142 @@
+{
+  "film_id": "kapal-pesiar-contoh",
+  "round": 1,
+  "status": "FAIL",
+  "weakest": "contact_exceptions[0].kind 'touch' tidak dikenal; wajib salah satu hand_hold/hug/lean/sit/stand_on",
+  "layers": [
+    {
+      "layer": "L0",
+      "name": "manifest",
+      "status": "FAIL",
+      "verdict_type": "declaration",
+      "weakest": "contact_exceptions[0].kind 'touch' tidak dikenal; wajib salah satu hand_hold/hug/lean/sit/stand_on",
+      "findings": [
+        {
+          "severity": "WARN",
+          "frame": null,
+          "message": "film jenis test: beat/gag tidak diwajibkan; vonis ini bukan vonis siap unggah",
+          "evidence": {
+            "kind": "test"
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": null,
+          "message": "contact_exceptions[0].kind 'touch' tidak dikenal; wajib salah satu hand_hold/hug/lean/sit/stand_on",
+          "evidence": {
+            "index": 0,
+            "kind": "touch"
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": null,
+          "message": "contact_exceptions[2].kind 'touch' tidak dikenal; wajib salah satu hand_hold/hug/lean/sit/stand_on",
+          "evidence": {
+            "index": 2,
+            "kind": "touch"
+          }
+        }
+      ],
+      "metrics": {
+        "schema": "rcm2-manifest/2",
+        "film_id": "kapal-pesiar-contoh",
+        "round": 1,
+        "fps": 30,
+        "total_frames": 300,
+        "width": 540,
+        "height": 960,
+        "characters": 10,
+        "props": 14,
+        "beats": 4,
+        "sound_mode": "music_sfx",
+        "sfx_events": 3,
+        "contact_exceptions": 3,
+        "licences": 3,
+        "render_budget_hours": 2.0,
+        "proof_test": true,
+        "manifest_sha256": "a7e5396b6a07685ebdd7bbbd4ddbc15dc81dfdefdad1f464bf4df42faa91276b",
+        "duration_s": 10.0,
+        "computed_manifest_sha256": "a7e5396b6a07685ebdd7bbbd4ddbc15dc81dfdefdad1f464bf4df42faa91276b"
+      }
+    },
+    {
+      "layer": "L2",
+      "name": "position",
+      "status": "FAIL",
+      "verdict_type": "measured",
+      "weakest": "contact_exception perempuan-makan-piring kind 'touch' tidak dikenal; wajib salah satu hand_hold/hug/lean/sit/stand_on",
+      "findings": [
+        {
+          "severity": "FAIL",
+          "frame": null,
+          "message": "contact_exception perempuan-makan-piring kind 'touch' tidak dikenal; wajib salah satu hand_hold/hug/lean/sit/stand_on",
+          "evidence": {
+            "a": "perempuan-makan",
+            "b": "piring",
+            "kind": "touch",
+            "frames_affected": 2
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 0,
+          "message": "kontak pelayan.segmen torso->hand_l x nampan (cylinder) frame 0: penetrasi 0.003 m",
+          "evidence": {
+            "character": "pelayan",
+            "part": "segmen torso->hand_l",
+            "prop": "nampan",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": -0.0032,
+            "penetration_m": 0.0032,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 0,
+          "message": "kontak perempuan-makan.foot_l x meja-makan (cylinder) frame 0: jarak 0.012 m < 0.03 m",
+          "evidence": {
+            "character": "perempuan-makan",
+            "part": "foot_l",
+            "prop": "meja-makan",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": 0.012,
+            "penetration_m": 0.0,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 0,
+          "message": "kontak perempuan-makan.hand_l x meja-makan (cylinder) frame 0: penetrasi 0.080 m",
+          "evidence": {
+            "character": "perempuan-makan",
+            "part": "hand_l",
+            "prop": "meja-makan",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": -0.08,
+            "penetration_m": 0.08,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 0,
+          "message": "kontak perempuan-makan.hand_l x piring (cylinder) frame 0: jarak 0.020 m < 0.03 m",
+          "evidence": {
+            "character": "perempuan-makan",
+            "part": "hand_l",
+            "prop": "piring",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": 0.0199,
+            "penetration_m": 0.0,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 0,
+          "message": "kontak perempuan-makan.hand_r x piring (cylinder) frame 0: penetrasi 0.015 m",
+          "evidence": {
+            "character": "perempuan-makan",
+            "part": "hand_r",
+            "prop": "piring",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": -0.015,
+            "penetration_m": 0.015,
+            "frames_affected": 251
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 0,
+          "message": "kontak pria-makan.foot_r x meja-makan (cylinder) frame 0: penetrasi 0.052 m",
+          "evidence": {
+            "character": "pria-makan",
+            "part": "foot_r",
+            "prop": "meja-makan",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": -0.052,
+            "penetration_m": 0.052,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 0,
+          "message": "kontak pria-makan.hand_r x meja-makan (cylinder) frame 0: penetrasi 0.065 m",
+          "evidence": {
+            "character": "pria-makan",
+            "part": "hand_r",
+            "prop": "meja-makan",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": -0.065,
+            "penetration_m": 0.065,
+            "frames_affected": 272
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 17,
+          "message": "kontak pelayan.hand_l x nampan (cylinder) frame 17: penetrasi 0.003 m",
+          "evidence": {
+            "character": "pelayan",
+            "part": "hand_l",
+            "prop": "nampan",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": -0.0031,
+            "penetration_m": 0.0031,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 21,
+          "message": "kontak pria-makan.segmen torso->hand_r x meja-makan (cylinder) frame 21: penetrasi 0.065 m",
+          "evidence": {
+            "character": "pria-makan",
+            "part": "segmen torso->hand_r",
+            "prop": "meja-makan",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": -0.065,
+            "penetration_m": 0.065,
+            "frames_affected": 272
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 28,
+          "message": "karakter perempuan-balkon membeku jam inti frame 28-40 (13 frame > 12; torso+head diam, tangan goyang tidak mereset)",
+          "evidence": {
+            "character": "perempuan-balkon",
+            "frozen_frames": 13,
+            "start_frame": 28,
+            "end_frame": 40,
+            "frames_affected": 13
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 66,
+          "message": "kontak perempuan-makan.segmen torso->hand_l x meja-makan (cylinder) frame 66: penetrasi 0.080 m",
+          "evidence": {
+            "character": "perempuan-makan",
+            "part": "segmen torso->hand_l",
+            "prop": "meja-makan",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": -0.08,
+            "penetration_m": 0.08,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 71,
+          "message": "kontak pria-makan.segmen torso->foot_r x meja-makan (cylinder) frame 71: penetrasi 0.164 m",
+          "evidence": {
+            "character": "pria-makan",
+            "part": "segmen torso->foot_r",
+            "prop": "meja-makan",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": -0.1637,
+            "penetration_m": 0.1637,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 81,
+          "message": "subjek beat b1 (perempuan-makan) terpotong tepi frame 81: x=-0.059 (wajib 0.02-0.98) [proof_test: FAIL, bukan WARN]",
+          "evidence": {
+            "beat": "b1",
+            "subject": "perempuan-makan",
+            "x": -0.059,
+            "y": 0.593,
+            "frames_affected": 14
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 86,
+          "message": "kamera shot 0 frame 86: putar 2.68 derajat/frame > 2.0",
+          "evidence": {
+            "shot": 0,
+            "rot_deg_per_frame": 2.678,
+            "frames_affected": 8
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 94,
+          "message": "salah tunjuk beat b1: subjek perempuan-makan di kolom tengah (x 0.3-0.7, y 0.3-0.7) hanya 0% frame beat (target >= 80%, FAIL < 50%); terburuk frame 94 x=-2.468 y=0.774",
+          "evidence": {
+            "beat": "b1",
+            "subject": "perempuan-makan",
+            "fraction_in_center": 0.0,
+            "worst_x": -2.468,
+            "worst_y": 0.774,
+            "frames_affected": 95
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 131,
+          "message": "kontak perempuan-makan.segmen torso->hand_l x piring (cylinder) frame 131: penetrasi 0.007 m",
+          "evidence": {
+            "character": "perempuan-makan",
+            "part": "segmen torso->hand_l",
+            "prop": "piring",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": -0.0074,
+            "penetration_m": 0.0074,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 137,
+          "message": "kontak pria-santai.hand_r x gelas-santai (cylinder) frame 137: penetrasi 0.054 m",
+          "evidence": {
+            "character": "pria-santai",
+            "part": "hand_r",
+            "prop": "gelas-santai",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": -0.0545,
+            "penetration_m": 0.0545,
+            "frames_affected": 15
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 137,
+          "message": "kontak pria-santai.segmen torso->hand_r x gelas-santai (cylinder) frame 137: penetrasi 0.054 m",
+          "evidence": {
+            "character": "pria-santai",
+            "part": "segmen torso->hand_r",
+            "prop": "gelas-santai",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": -0.0545,
+            "penetration_m": 0.0545,
+            "frames_affected": 15
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 160,
+          "message": "hero perempuan-makan terlalu besar di layar frame 160-197: ukuran 95% tinggi frame (wajar 15%-95%) [proof_test: FAIL, bukan WARN]",
+          "evidence": {
+            "character": "perempuan-makan",
+            "size_fraction": 0.952,
+            "run_frames": 38,
+            "frames_affected": 38
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 170,
+          "message": "kontak perempuan-makan.torso x piring (cylinder) frame 170: jarak 0.014 m < 0.03 m",
+          "evidence": {
+            "character": "perempuan-makan",
+            "part": "torso",
+            "prop": "piring",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": 0.0141,
+            "penetration_m": 0.0,
+            "frames_affected": 206
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 172,
+          "message": "kontak perempuan-makan.segmen torso->hand_r x meja-makan (cylinder) frame 172: jarak 0.024 m < 0.03 m",
+          "evidence": {
+            "character": "perempuan-makan",
+            "part": "segmen torso->hand_r",
+            "prop": "meja-makan",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": 0.0236,
+            "penetration_m": 0.0,
+            "frames_affected": 112
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 172,
+          "message": "kontak perempuan-makan.segmen torso->hand_r x piring (cylinder) frame 172: penetrasi 0.018 m",
+          "evidence": {
+            "character": "perempuan-makan",
+            "part": "segmen torso->hand_r",
+            "prop": "piring",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": -0.0184,
+            "penetration_m": 0.0184,
+            "frames_affected": 253
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 172,
+          "message": "kontak perempuan-makan.torso x meja-makan (cylinder) frame 172: penetrasi 0.108 m",
+          "evidence": {
+            "character": "perempuan-makan",
+            "part": "torso",
+            "prop": "meja-makan",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": -0.1078,
+            "penetration_m": 0.1078,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 184,
+          "message": "salah tunjuk beat b2: subjek pria-santai di kolom tengah (x 0.3-0.7, y 0.3-0.7) hanya 74% frame beat (target >= 80%, FAIL < 50%); terburuk frame 184 x=0.097 y=0.632 [proof_test: FAIL, bukan WARN]",
+          "evidence": {
+            "beat": "b2",
+            "subject": "pria-santai",
+            "fraction_in_center": 0.744,
+            "worst_x": 0.097,
+            "worst_y": 0.632,
+            "frames_affected": 23
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 185,
+          "message": "subjek beat b3 (perempuan-pagar) terpotong tepi frame 185: x=1.342 (wajib 0.02-0.98)",
+          "evidence": {
+            "beat": "b3",
+            "subject": "perempuan-pagar",
+            "x": 1.342,
+            "y": 0.484,
+            "frames_affected": 37
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 190,
+          "message": "kontak pelayan.head x nampan (cylinder) frame 190: penetrasi 0.026 m",
+          "evidence": {
+            "character": "pelayan",
+            "part": "head",
+            "prop": "nampan",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": -0.0259,
+            "penetration_m": 0.0259,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 216,
+          "message": "kontak pria-makan.torso x meja-makan (cylinder) frame 216: penetrasi 0.008 m",
+          "evidence": {
+            "character": "pria-makan",
+            "part": "torso",
+            "prop": "meja-makan",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": -0.0077,
+            "penetration_m": 0.0077,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 244,
+          "message": "salah tunjuk beat b3: subjek perempuan-pagar di kolom tengah (x 0.3-0.7, y 0.3-0.7) hanya 17% frame beat (target >= 80%, FAIL < 50%); terburuk frame 244 x=8.274 y=4.764",
+          "evidence": {
+            "beat": "b3",
+            "subject": "perempuan-pagar",
+            "fraction_in_center": 0.167,
+            "worst_x": 8.274,
+            "worst_y": 4.764,
+            "frames_affected": 50
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": 299,
+          "message": "kontak perempuan-makan.segmen torso->foot_l x meja-makan (cylinder) frame 299: penetrasi 0.015 m",
+          "evidence": {
+            "character": "perempuan-makan",
+            "part": "segmen torso->foot_l",
+            "prop": "meja-makan",
+            "kind": "cylinder",
+            "tier": "exact",
+            "gap_m": -0.0151,
+            "penetration_m": 0.0151,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 0,
+          "message": "kontak perempuan-baca.hand_r x bangku-baca (box) frame 0: penetrasi 0.160 m (tier approx: kandidat, bukan vonis)",
+          "evidence": {
+            "character": "perempuan-baca",
+            "part": "hand_r",
+            "prop": "bangku-baca",
+            "kind": "box",
+            "tier": "approx",
+            "gap_m": -0.16,
+            "penetration_m": 0.16,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 0,
+          "message": "kontak pria-santai.hand_l x bangku-santai (box) frame 0: penetrasi 0.041 m (tier approx: kandidat, bukan vonis)",
+          "evidence": {
+            "character": "pria-santai",
+            "part": "hand_l",
+            "prop": "bangku-santai",
+            "kind": "box",
+            "tier": "approx",
+            "gap_m": -0.0413,
+            "penetration_m": 0.0413,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 13,
+          "message": "kontak perempuan-baca.foot_r x bangku-baca (box) frame 13: penetrasi 0.303 m (tier approx: kandidat, bukan vonis)",
+          "evidence": {
+            "character": "perempuan-baca",
+            "part": "foot_r",
+            "prop": "bangku-baca",
+            "kind": "box",
+            "tier": "approx",
+            "gap_m": -0.3035,
+            "penetration_m": 0.3035,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 19,
+          "message": "wajah pelayan tertutup prop payung frame 19: prop di garis kamera->head dan lebih dekat (garis menembus prop 0.004 m)",
+          "evidence": {
+            "character": "pelayan",
+            "prop": "payung",
+            "line_penetration_m": 0.004,
+            "frames_affected": 2
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 39,
+          "message": "kontak pria-santai.foot_r x bangku-santai (box) frame 39: penetrasi 0.303 m (tier approx: kandidat, bukan vonis)",
+          "evidence": {
+            "character": "pria-santai",
+            "part": "foot_r",
+            "prop": "bangku-santai",
+            "kind": "box",
+            "tier": "approx",
+            "gap_m": -0.3034,
+            "penetration_m": 0.3034,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 46,
+          "message": "kontak perempuan-baca.torso x bangku-baca (box) frame 46: penetrasi 0.325 m (tier approx: kandidat, bukan vonis)",
+          "evidence": {
+            "character": "perempuan-baca",
+            "part": "torso",
+            "prop": "bangku-baca",
+            "kind": "box",
+            "tier": "approx",
+            "gap_m": -0.3253,
+            "penetration_m": 0.3253,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 86,
+          "message": "kontak pria-santai.torso x bangku-santai (box) frame 86: penetrasi 0.325 m (tier approx: kandidat, bukan vonis)",
+          "evidence": {
+            "character": "pria-santai",
+            "part": "torso",
+            "prop": "bangku-santai",
+            "kind": "box",
+            "tier": "approx",
+            "gap_m": -0.3253,
+            "penetration_m": 0.3253,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 92,
+          "message": "kontak pria-santai.segmen torso->hand_r x bangku-santai (box) frame 92: penetrasi 0.178 m (tier approx: kandidat, bukan vonis)",
+          "evidence": {
+            "character": "pria-santai",
+            "part": "segmen torso->hand_r",
+            "prop": "bangku-santai",
+            "kind": "box",
+            "tier": "approx",
+            "gap_m": -0.1778,
+            "penetration_m": 0.1778,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 108,
+          "message": "kontak pria-santai.segmen torso->foot_l x bangku-santai (box) frame 108: penetrasi 0.333 m (tier approx: kandidat, bukan vonis)",
+          "evidence": {
+            "character": "pria-santai",
+            "part": "segmen torso->foot_l",
+            "prop": "bangku-santai",
+            "kind": "box",
+            "tier": "approx",
+            "gap_m": -0.3331,
+            "penetration_m": 0.3331,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 129,
+          "message": "wajah anak-balkon tertutup prop payung frame 129: prop di garis kamera->head dan lebih dekat (garis menembus prop 0.036 m)",
+          "evidence": {
+            "character": "anak-balkon",
+            "prop": "payung",
+            "line_penetration_m": 0.036,
+            "frames_affected": 27
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 138,
+          "message": "kontak pria-santai.hand_r x bangku-santai (box) frame 138: penetrasi 0.032 m (tier approx: kandidat, bukan vonis)",
+          "evidence": {
+            "character": "pria-santai",
+            "part": "hand_r",
+            "prop": "bangku-santai",
+            "kind": "box",
+            "tier": "approx",
+            "gap_m": -0.0324,
+            "penetration_m": 0.0324,
+            "frames_affected": 259
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 144,
+          "message": "kontak perempuan-baca.hand_l x bangku-baca (box) frame 144: penetrasi 0.150 m (tier approx: kandidat, bukan vonis)",
+          "evidence": {
+            "character": "perempuan-baca",
+            "part": "hand_l",
+            "prop": "bangku-baca",
+            "kind": "box",
+            "tier": "approx",
+            "gap_m": -0.1503,
+            "penetration_m": 0.1503,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 152,
+          "message": "kontak perempuan-baca.segmen torso->hand_l x bangku-baca (box) frame 152: penetrasi 0.175 m (tier approx: kandidat, bukan vonis)",
+          "evidence": {
+            "character": "perempuan-baca",
+            "part": "segmen torso->hand_l",
+            "prop": "bangku-baca",
+            "kind": "box",
+            "tier": "approx",
+            "gap_m": -0.1753,
+            "penetration_m": 0.1753,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 152,
+          "message": "kontak perempuan-baca.segmen torso->hand_r x bangku-baca (box) frame 152: penetrasi 0.175 m (tier approx: kandidat, bukan vonis)",
+          "evidence": {
+            "character": "perempuan-baca",
+            "part": "segmen torso->hand_r",
+            "prop": "bangku-baca",
+            "kind": "box",
+            "tier": "approx",
+            "gap_m": -0.1753,
+            "penetration_m": 0.1753,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 160,
+          "message": "kontak perempuan-baca.segmen torso->foot_r x bangku-baca (box) frame 160: penetrasi 0.333 m (tier approx: kandidat, bukan vonis)",
+          "evidence": {
+            "character": "perempuan-baca",
+            "part": "segmen torso->foot_r",
+            "prop": "bangku-baca",
+            "kind": "box",
+            "tier": "approx",
+            "gap_m": -0.3329,
+            "penetration_m": 0.3329,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 165,
+          "message": "wajah pria-santai tertutup prop gelas-santai frame 165: prop di garis kamera->head dan lebih dekat (garis menembus prop 0.037 m)",
+          "evidence": {
+            "character": "pria-santai",
+            "prop": "gelas-santai",
+            "line_penetration_m": 0.037,
+            "frames_affected": 26
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 190,
+          "message": "kontak pria-santai.segmen torso->foot_r x bangku-santai (box) frame 190: penetrasi 0.333 m (tier approx: kandidat, bukan vonis)",
+          "evidence": {
+            "character": "pria-santai",
+            "part": "segmen torso->foot_r",
+            "prop": "bangku-santai",
+            "kind": "box",
+            "tier": "approx",
+            "gap_m": -0.3328,
+            "penetration_m": 0.3328,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 193,
+          "message": "kontak pria-santai.segmen torso->hand_l x bangku-santai (box) frame 193: penetrasi 0.252 m (tier approx: kandidat, bukan vonis)",
+          "evidence": {
+            "character": "pria-santai",
+            "part": "segmen torso->hand_l",
+            "prop": "bangku-santai",
+            "kind": "box",
+            "tier": "approx",
+            "gap_m": -0.2523,
+            "penetration_m": 0.2523,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 212,
+          "message": "wajah perempuan-balkon tertutup prop payung frame 212: prop di garis kamera->head dan lebih dekat (garis menembus prop 0.047 m)",
+          "evidence": {
+            "character": "perempuan-balkon",
+            "prop": "payung",
+            "line_penetration_m": 0.047,
+            "frames_affected": 9
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 224,
+          "message": "kontak perempuan-baca.foot_l x bangku-baca (box) frame 224: penetrasi 0.305 m (tier approx: kandidat, bukan vonis)",
+          "evidence": {
+            "character": "perempuan-baca",
+            "part": "foot_l",
+            "prop": "bangku-baca",
+            "kind": "box",
+            "tier": "approx",
+            "gap_m": -0.3052,
+            "penetration_m": 0.3052,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 233,
+          "message": "kontak perempuan-baca.segmen torso->foot_l x bangku-baca (box) frame 233: penetrasi 0.333 m (tier approx: kandidat, bukan vonis)",
+          "evidence": {
+            "character": "perempuan-baca",
+            "part": "segmen torso->foot_l",
+            "prop": "bangku-baca",
+            "kind": "box",
+            "tier": "approx",
+            "gap_m": -0.3331,
+            "penetration_m": 0.3331,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 254,
+          "message": "kontak pria-santai.foot_l x bangku-santai (box) frame 254: penetrasi 0.305 m (tier approx: kandidat, bukan vonis)",
+          "evidence": {
+            "character": "pria-santai",
+            "part": "foot_l",
+            "prop": "bangku-santai",
+            "kind": "box",
+            "tier": "approx",
+            "gap_m": -0.3054,
+            "penetration_m": 0.3054,
+            "frames_affected": 300
+          }
+        },
+        {
+          "severity": "WARN",
+          "frame": 286,
+          "message": "wajah perempuan-pagar tertutup prop payung frame 286: prop di garis kamera->head dan lebih dekat (garis menembus prop 0.032 m)",
+          "evidence": {
+            "character": "perempuan-pagar",
+            "prop": "payung",
+            "line_penetration_m": 0.032,
+            "frames_affected": 4
+          }
+        }
+      ],
+      "metrics": {
+        "film_id": "kapal-pesiar-contoh",
+        "fps": 30.0,
+        "frames": 300,
+        "total_frames": 300,
+        "characters": [
+          "perempuan-makan",
+          "pria-makan",
+          "pria-santai",
+          "perempuan-baca",
+          "pelayan",
+          "anak-pagar",
+          "perempuan-pagar",
+          "perempuan-balkon",
+          "pria-balkon",
+          "anak-balkon"
+        ],
+        "props": [
+          "meja-makan",
+          "piring",
+          "gelas-santai",
+          "bangku-santai",
+          "bangku-baca",
+          "payung",
+          "nampan",
+          "pagar-kiri",
+          "pagar-kanan",
+          "rel-balkon",
+          "corong",
+          "lampu-kiri",
+          "lampu-kanan",
+          "kolam"
+        ],
+        "manifest_given": true,
+        "hidden_character_frames": 0,
+        "hidden_prop_frames": 0,
+        "contact_pairs_checked": 140,
+        "contact_min_gap_m": -0.3331,
+        "contact_max_penetration_m": 0.3331,
+        "contact_violation_frames": 10655,
+        "char_char_min_gap_m": 0.81,
+        "camera_travel_m": 11.744,
+        "camera_travel_required_m": 0.5,
+        "camera_max_speed_m_s": 5.751,
+        "camera_max_rot_deg_per_frame": 2.678,
+        "camera_max_accel_ratio": 0.125,
+        "shots": 1,
+        "beats": {
+          "b1": {
+            "subject": "perempuan-makan",
+            "frames": 95,
+            "fraction_in_center": 0.0,
+            "core_move_m": 0.046,
+            "expression_changes": 2,
+            "subject_size_max_frac": 0.7476,
+            "subject_hold_frames_reached": 95,
+            "subject_hold_frames_required": 25,
+            "subject_min_height_frac": 0.3,
+            "expression_change_px_max": 55.662
+          },
+          "b2": {
+            "subject": "pria-santai",
+            "frames": 90,
+            "fraction_in_center": 0.744,
+            "core_move_m": 0.059,
+            "expression_changes": 4,
+            "subject_size_max_frac": 0.445,
+            "subject_hold_frames_reached": 90,
+            "subject_hold_frames_required": 25,
+            "subject_min_height_frac": 0.25,
+            "expression_change_px_max": 68.967
+          },
+          "b3": {
+            "subject": "perempuan-pagar",
+            "frames": 60,
+            "fraction_in_center": 0.167,
+            "core_move_m": 0.019,
+            "expression_changes": 4,
+            "subject_size_max_frac": 1.0,
+            "subject_hold_frames_reached": 60,
+            "subject_hold_frames_required": 25,
+            "subject_min_height_frac": 0.3,
+            "expression_change_px_max": 53.898
+          },
+          "b4": {
+            "subject": "perempuan-balkon",
+            "frames": 55,
+            "fraction_in_center": 1.0,
+            "subject_size_max_frac": 0.3933,
+            "subject_hold_frames_reached": 55,
+            "subject_hold_frames_required": 25,
+            "subject_min_height_frac": 0.28,
+            "expression_change_px_max": 46.463
+          }
+        },
+        "readability_thresholds": {
+          "head_diameter_px_min": 90.0,
+          "figure_height_frac_min": 0.25,
+          "expression_change_px_min": 6.0
+        },
+        "frozen_longest_frames": 13,
+        "pop_max_jump_m": 0.035,
+        "hero_size_fraction_range": {
+          "perempuan-makan": [
+            0.278,
+            25.345
+          ],
+          "pria-santai": [
+            0.16,
+            29.596
+          ],
+          "perempuan-balkon": [
+            0.129,
+            0.334
+          ]
+        },
+        "proof_test": true,
+        "film_kind": "test"
+      }
+    },
+    {
+      "layer": "L3",
+      "name": "pixel",
+      "status": "PASS",
+      "verdict_type": "measured",
+      "weakest": "tidak ada pop/flash/statis; 0 cut (0 dinyatakan)",
+      "findings": [],
+      "metrics": {
+        "width": 540,
+        "height": 960,
+        "fps": 30.0,
+        "aspek_tinggi_per_lebar": 1.778,
+        "frames": 300,
+        "durasi_detik": 10.0,
+        "fraksi_gelap_median": 0.4265,
+        "kontras_p95_p05_median": 0.461,
+        "manifest_v2": true,
+        "caption_frame_ditemukan": 300,
+        "caption_frame_fraksi": 1.0,
+        "caption_centroid_x": 0.4882,
+        "caption_centroid_y": 0.7018,
+        "caption_outline_ratio_median": 1.0,
+        "cut_total": 0,
+        "cut_dinyatakan": 0,
+        "cut_tak_dinyatakan": 0,
+        "cut_frames": [],
+        "flash": 0,
+        "flash_frames": [],
+        "pop": 0,
+        "pop_frames": [],
+        "pop_kandidat_warn": 0,
+        "pop_kandidat_frames": [],
+        "gerak_cepat_bukan_kejadian": 0,
+        "detik_statis": 0.0,
+        "terang_median": 0.303,
+        "kontras_median": 0.145
+      }
+    },
+    {
+      "layer": "L4",
+      "name": "sound",
+      "status": "PASS",
+      "verdict_type": "measured",
+      "weakest": "suara dalam ambang Rick: -14.05 LUFS, TP -4.16 dBFS, LRA 2.40 LU, hening 0.00%, bunyi pertama 0.000 dtk",
+      "findings": [],
+      "metrics": {
+        "mode": "music_sfx",
+        "has_audio_stream": true,
+        "duration_s": 10.005,
+        "silence_pct": 0.0,
+        "first_sound_s": 0.0,
+        "peak_dbfs": -4.41,
+        "lufs": -14.05,
+        "true_peak_dbfs": -4.16,
+        "lra_lu": 2.4
+      }
+    },
+    {
+      "layer": "L4",
+      "name": "file",
+      "status": "PASS",
+      "verdict_type": "measured",
+      "weakest": "file vertikal 540x960 30.000 fps 10.00 dtk codec h264, frame pertama/terakhir tidak hitam, cocok manifest",
+      "findings": [],
+      "metrics": {
+        "width": 540,
+        "height": 960,
+        "fps": 30.0,
+        "duration_s": 10.0,
+        "video_codec": "h264",
+        "audio_codec": "aac",
+        "has_audio_stream": true,
+        "size_mb": 2.466,
+        "manifest_checked": true,
+        "luma_frame_pertama": 85.8,
+        "luma_frame_terakhir": 87.6,
+        "total_frames_file": 300,
+        "total_frames_manifest": 300,
+        "manifest_sound_mode": "music_sfx",
+        "sfx_events": 3,
+        "licences": 3
+      }
+    },
+    {
+      "layer": "reviewer",
+      "name": "reviewer",
+      "status": "FAIL",
+      "verdict_type": "reviewer",
+      "weakest": "skor cahaya 5.5 < 6.0: menghalangi pass untuk manifest v2",
+      "findings": [
+        {
+          "severity": "FAIL",
+          "frame": null,
+          "message": "skor cahaya 5.5 < 6.0: menghalangi pass untuk manifest v2",
+          "evidence": {
+            "field": "skor.cahaya",
+            "value": 5.5,
+            "min": 6.0
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": null,
+          "message": "skor world 4.0 < 6.0: menghalangi pass untuk manifest v2",
+          "evidence": {
+            "field": "skor.world",
+            "value": 4.0,
+            "min": 6.0
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": null,
+          "message": "skor character wajib ada untuk manifest v2 (skor: {cahaya, world, character, expression, animation, contact, gaze} skala 0-10), dapat None",
+          "evidence": {
+            "field": "skor.character",
+            "value": null
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": null,
+          "message": "skor expression wajib ada untuk manifest v2 (skor: {cahaya, world, character, expression, animation, contact, gaze} skala 0-10), dapat None",
+          "evidence": {
+            "field": "skor.expression",
+            "value": null
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": null,
+          "message": "skor animation wajib ada untuk manifest v2 (skor: {cahaya, world, character, expression, animation, contact, gaze} skala 0-10), dapat None",
+          "evidence": {
+            "field": "skor.animation",
+            "value": null
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": null,
+          "message": "skor contact wajib ada untuk manifest v2 (skor: {cahaya, world, character, expression, animation, contact, gaze} skala 0-10), dapat None",
+          "evidence": {
+            "field": "skor.contact",
+            "value": null
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": null,
+          "message": "skor gaze wajib ada untuk manifest v2 (skor: {cahaya, world, character, expression, animation, contact, gaze} skala 0-10), dapat None",
+          "evidence": {
+            "field": "skor.gaze",
+            "value": null
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": null,
+          "message": "comparison.pirate_ship wajib true untuk manifest v2, dapat 'Pada skala frame yang sama, pirate_ship menempatkan karakter besar di dek kapal yang terasa sebagai kapal sungguhan dengan ekspresi dan pose terbaca; versi ini karakternya lebih kecil atau terpotong furnitur dan rel, latarnya dinding hotel datar, dan lautnya tidak terlihat.'",
+          "evidence": {
+            "field": "comparison.pirate_ship",
+            "value": "Pada skala frame yang sama, pirate_ship menempatkan karakter besar di dek kapal yang terasa sebagai kapal sungguhan dengan ekspresi dan pose terbaca; versi ini karakternya lebih kecil atau terpotong furnitur dan rel, latarnya dinding hotel datar, dan lautnya tidak terlihat."
+          }
+        },
+        {
+          "severity": "FAIL",
+          "frame": null,
+          "message": "comparison.park wajib true untuk manifest v2, dapat 'Pada skala frame yang sama, park test menjaga subjek beat besar di tengah jalur kamera dengan keramaian dan lapisan ruang di sekelilingnya; versi ini beat makan dan santai cukup dekat, tetapi ruangnya sepi dan datar, lalu beat balkon mengecil jauh dari tengah perhatian dengan separuh frame kosong.'",
+          "evidence": {
+            "field": "comparison.park",
+            "value": "Pada skala frame yang sama, park test menjaga subjek beat besar di tengah jalur kamera dengan keramaian dan lapisan ruang di sekelilingnya; versi ini beat makan dan santai cukup dekat, tetapi ruangnya sepi dan datar, lalu beat balkon mengecil jauh dari tengah perhatian dengan separuh frame kosong."
+          }
+        }
+      ],
+      "metrics": {
+        "skor_cahaya": 5.5,
+        "skor_world": 4.0,
+        "skor_character": null,
+        "skor_expression": null,
+        "skor_animation": null,
+        "skor_contact": null,
+        "skor_gaze": null,
+        "comparison": {
+          "pirate_ship": "Pada skala frame yang sama, pirate_ship menempatkan karakter besar di dek kapal yang terasa sebagai kapal sungguhan dengan ekspresi dan pose terbaca; versi ini karakternya lebih kecil atau terpotong furnitur dan rel, latarnya dinding hotel datar, dan lautnya tidak terlihat.",
+          "park": "Pada skala frame yang sama, park test menjaga subjek beat besar di tengah jalur kamera dengan keramaian dan lapisan ruang di sekelilingnya; versi ini beat makan dan santai cukup dekat, tetapi ruangnya sepi dan datar, lalu beat balkon mengecil jauh dari tengah perhatian dengan separuh frame kosong.",
+          "same_scale": true
+        },
+        "film_id": "kapal-pesiar-contoh",
+        "manifest_sha256": "a7e5396b6a07685ebdd7bbbd4ddbc15dc81dfdefdad1f464bf4df42faa91276b",
+        "video_sha256": "8b604d70c9f6d3b586cd4846f6c132c54d2d70341e231bd8342c869fa26990a4",
+        "reviewer": "reviewer-terpisah-kapal-v1",
+        "kategori": "detail-hp",
+        "menghalangi_pass": true,
+        "refs_dipakai": 2,
+        "observasi_valid": 7,
+        "ronde": 1,
+        "sisa_kekurangan": 8
+      }
+    }
+  ],
+  "diagnostic": true,
+  "missing_inputs": [],
+  "declared_cuts": [],
+  "sound_mode": "music_sfx"
+}

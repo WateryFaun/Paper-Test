@@ -23,7 +23,7 @@
   "characters": [
     {
       "id": "perempuan-makan",
-      "role": "hero",
+      "role": "support",
       "system": "wink"
     },
     {
@@ -58,7 +58,7 @@
     },
     {
       "id": "perempuan-balkon",
-      "role": "hero",
+      "role": "support",
       "system": "wink"
     },
     {
@@ -68,6 +68,26 @@
     },
     {
       "id": "anak-balkon",
+      "role": "support",
+      "system": "wink"
+    },
+    {
+      "id": "perempuan-meja2",
+      "role": "support",
+      "system": "wink"
+    },
+    {
+      "id": "pria-meja2",
+      "role": "support",
+      "system": "wink"
+    },
+    {
+      "id": "perempuan-balkon2",
+      "role": "support",
+      "system": "wink"
+    },
+    {
+      "id": "pria-balkon2",
       "role": "support",
       "system": "wink"
     }
@@ -334,7 +354,7 @@
     {
       "id": "b3",
       "start_frame": 185,
-      "end_frame": 245,
+      "end_frame": 235,
       "subject_id": "perempuan-pagar",
       "framing_mode": "single",
       "framing_anchor": "torso",
@@ -356,7 +376,7 @@
     },
     {
       "id": "b4",
-      "start_frame": 245,
+      "start_frame": 235,
       "end_frame": 300,
       "subject_id": "perempuan-balkon",
       "framing_mode": "single",
@@ -418,7 +438,7 @@
       "end_frame": 55,
       "max_penetration_m": 0.02,
       "reason": "tangan kanan memegang sendok menyentuh piring saat menyuap",
-      "kind": "touch",
+      "kind": "hand_hold",
       "body_part": "hand_r",
       "beat_id": "b1"
     },
@@ -440,9 +460,20 @@
       "end_frame": 300,
       "max_penetration_m": 0.02,
       "reason": "tangan kiri bersandar di rel balkon selama melambai",
-      "kind": "touch",
+      "kind": "lean",
       "body_part": "hand_l",
       "beat_id": "b4"
+    },
+    {
+      "a": "pelayan",
+      "b": "nampan",
+      "start_frame": 0,
+      "end_frame": 300,
+      "max_penetration_m": 0.02,
+      "reason": "tangan kiri pelayan memegang nampan dari bawah selama berjalan",
+      "kind": "hand_hold",
+      "body_part": "hand_l",
+      "beat_id": "b2"
     }
   ],
   "licences": [
@@ -463,7 +494,7 @@
     }
   ],
   "render_budget_hours": 2.0,
-  "plan_sha256": "04d35a7ef1acf4ffe7b55ed7b677826a36fcb39a96ec54ccd8259754170179a0",
-  "build_sha256": "bfd1900dc11e297379cb35ed2701ea96d8ce345be39ac3ffd82221c894a6af22",
-  "manifest_sha256": "a7e5396b6a07685ebdd7bbbd4ddbc15dc81dfdefdad1f464bf4df42faa91276b"
+  "plan_sha256": "b8e9db593d1e661ba3c90ff8f67d808d809d4f43fae984c5f487f95b266386ff",
+  "build_sha256": "d6cbc45d497496af5c99573ceeb99dccc5718885fa77e058988602bbfb72a0de",
+  "manifest_sha256": "f8dba0e81c6f2a0f280b3de5d90ca3fcf63a851e7f839bdbb97f266632d5d661"
 }

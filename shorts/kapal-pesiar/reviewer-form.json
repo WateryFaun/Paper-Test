@@ -1,0 +1,96 @@
+{
+  "film_id": "kapal-pesiar-contoh",
+  "manifest_sha256": "a7e5396b6a07685ebdd7bbbd4ddbc15dc81dfdefdad1f464bf4df42faa91276b",
+  "video_sha256": "8b604d70c9f6d3b586cd4846f6c132c54d2d70341e231bd8342c869fa26990a4",
+  "reviewer": "reviewer-terpisah-kapal-v1",
+  "perbedaan_terbesar": "Di pirate_ship karakter besar di dek kapal yang terasa hidup dengan laut dan perlengkapan kapal di sekelilingnya, sedangkan di kapal pesiar ini hampir seluruh frame diisi dinding krem datar berlubang jendela bulat dan pintu balkon berulang; laut serta horizon praktis tidak terlihat, jadi tempatnya terbaca seperti koridor hotel, bukan dek kapal pesiar di laut.",
+  "kategori": "detail-HP",
+  "bukti_visual": "Detik 0,5-6,5 latar utama dinding datar dengan jendela bulat berulang, detik 8-9,5 pintu balkon biru memenuhi frame dan perempuan yang melambai kecil terpotong rel di pinggang dengan tangan lambaian hanya garis tipis; pirate_ship subjek dek besar dan ekspresi terbaca, park test subjek beat besar di tengah jalur kamera di tengah keramaian.",
+  "perbaikan_satu_langkah": "Bangun ulang sisi laut dan jalur kamera sebagai satu kesatuan: pagar dek, laut, dan horizon harus terlihat di belakang meja makan, bangku santai, dan balkon, lalu kamera berhenti cukup dekat pada perempuan balkon sampai kepala, badan, dan tangan melambainya besar dan utuh di tengah frame.",
+  "menghalangi_pass": true,
+  "refs_dipakai": [
+    "wink-pirate-ship.mp4",
+    "park-test-punya-kita.mp4"
+  ],
+  "observasi_berdetik": [
+    {
+      "detik": 0.5,
+      "aksi": "duduk makan",
+      "objek": "dua orang di meja bundar dengan piring dan gelas di dek berlatar dinding jendela bulat"
+    },
+    {
+      "detik": 2.0,
+      "aksi": "duduk berhadapan",
+      "objek": "perempuan bertopi dan pasangan di meja makan, tangan dan sendok kecil di atas piring"
+    },
+    {
+      "detik": 3.5,
+      "aksi": "bersantai",
+      "objek": "orang bertopi di bangku santai biru sementara pelayan membawa nampan di belakang"
+    },
+    {
+      "detik": 5.0,
+      "aksi": "meneguk minuman",
+      "objek": "gelas menutupi sebagian wajah orang di bangku santai biru di bawah payung"
+    },
+    {
+      "detik": 6.5,
+      "aksi": "bersantai",
+      "objek": "orang berbaju ungu di bangku santai merah menatap kamera dengan mata setengah tertutup"
+    },
+    {
+      "detik": 8.0,
+      "aksi": "berdiri di balkon",
+      "objek": "perempuan berbaju merah muda terpotong rel balkon di depan pintu kabin"
+    },
+    {
+      "detik": 9.5,
+      "aksi": "melambai",
+      "objek": "perempuan balkon tersenyum lebar dengan satu tangan tipis terangkat di samping kepala"
+    }
+  ],
+  "tantangan_gerak": {
+    "urutan_potongan": [
+      "detik-0-2 meja makan di dek",
+      "detik-3-6 bangku santai dan payung",
+      "detik-8-9 balkon kabin"
+    ],
+    "detik_kejadian": 5.0,
+    "arah_gerak": "kamera bergerak mendekat melewati meja makan, bergeser ke bangku santai dan payung, lalu naik dan bergeser ke balkon kabin"
+  },
+  "titik_terlemah": "World tidak menunjukkan kapal pesiar di laut: laut dan horizon hilang, dinding serta pintu datar berulang mendominasi, keramaian tipis, dan beat penutup balkon terlalu kecil serta terpotong rel sehingga lambaian hampir hilang di ukuran HP.",
+  "sisa_kekurangan": [
+    "Karakter berkepala besar memang mendekati gaya Wink, tetapi badan kapsul bergaris, lengan dan kaki stick sering hilang di balik meja, bangku, dan rel; beberapa figur terasa sama dan tidak punya berat badan",
+    "Ekspresi terbaca sebagai senyum mata tertutup, mulut kecil saat makan, mata terkejut, dan tawa balkon, tetapi sebagian besar diam seperti gambar tempel dan wajah peminum tertutup gelas pada detik 5",
+    "Animasi makan detik 0-2,5 hampir tidak berubah selain kamera bergerak; suapan, kunyahan, dan reaksi pasangan tidak terbaca sebagai aksi utuh",
+    "Kontak lemah: tangan ke piring dan sendok tidak jelas menggenggam, gelas detik 5 melayang menutupi wajah tanpa genggaman terbaca, kaki stick di bangku santai tidak menekan permukaan, badan balkon dipotong rel",
+    "Arah pandang sering ke kamera, bukan ke pasangan makan, laut, atau kegiatan; orang santai detik 6,5 menatap kamera sehingga momen menikmati laut tidak terasa",
+    "Cahaya keemasan terlihat pada lantai dan bayangan payung, tetapi dinding abu-krem dan wajah ungu pucat rata, tidak ada sumber matahari, kilau laut, atau beda terang subjek-latar yang kuat",
+    "Keramaian kurang: meja, bangku, dan balkon kebanyakan kosong, pelayan kecil di latar, dan tidak ada lapisan depan-tengah-belakang yang hidup seperti park test",
+    "Kamera berpindah antar beat, tetapi subjek penutup balkon tidak pernah menjadi besar di tengah; separuh bawah frame detik 8-9,5 hanya dinding dan jendela bulat kosong"
+  ],
+  "scores": {
+    "character": 5.0,
+    "expression": 5.0,
+    "animation": 4.5,
+    "contact": 4.0,
+    "gaze": 4.0
+  },
+  "skor": {
+    "cahaya": 5.5,
+    "world": 4.0
+  },
+  "comparison": {
+    "pirate_ship": "Pada skala frame yang sama, pirate_ship menempatkan karakter besar di dek kapal yang terasa sebagai kapal sungguhan dengan ekspresi dan pose terbaca; versi ini karakternya lebih kecil atau terpotong furnitur dan rel, latarnya dinding hotel datar, dan lautnya tidak terlihat.",
+    "park": "Pada skala frame yang sama, park test menjaga subjek beat besar di tengah jalur kamera dengan keramaian dan lapisan ruang di sekelilingnya; versi ini beat makan dan santai cukup dekat, tetapi ruangnya sepi dan datar, lalu beat balkon mengecil jauh dari tengah perhatian dengan separuh frame kosong.",
+    "same_scale": true
+  },
+  "ronde": 1,
+  "kegagalan_ronde": [
+    "Laut dan horizon tidak terlihat sehingga tema kapal pesiar di laut gagal terbaca dari gambar",
+    "Perempuan balkon detik 8-9,5 terlalu kecil, terpotong rel, dan lambaian tangannya hampir tidak terlihat di ukuran HP",
+    "Kontak tangan dengan piring, sendok, dan gelas tidak terbaca; gelas menutupi wajah tanpa genggaman yang jelas",
+    "Arah pandang pasangan makan dan orang santai lebih ke kamera daripada ke pasangan, kegiatan, atau laut",
+    "Semua skor aspek di bawah ambang 6: character 5, expression 5, animation 4,5, contact 4, gaze 4, cahaya 5,5, dan world 4"
+  ]
+}
