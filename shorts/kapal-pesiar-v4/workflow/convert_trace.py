@@ -23,12 +23,12 @@ PROPS=[
  ("meja-makan","approx","cylinder",0.58,[1.16,0.74,1.16],0.1,"meja bundar berkaki tengah diwakili silinder untuk cek kontak"),
  ("piring","exact","cylinder",0.2,[0.4,0.04,0.4],None,None),
  ("cangkir-toast","exact","cylinder",0.105,[0.21,0.17,0.21],None,None),
- ("gelas-santai","exact","cylinder",0.09,[0.18,0.26,0.18],None,None),
- ("buku","exact","box",None,[0.62,0.03,0.44],None,None),
+ ("gelas-santai","exact","cylinder",0.08,[0.16,0.26,0.16],None,None),
+ ("buku","approx","box",None,[0.54,0.03,0.4],0.12,"buku terbuka miring + halaman berbalik diwakili kotak sumbu untuk cek kontak"),
  ("bangku-santai","approx","box",None,[0.75,0.9,1.9],0.15,"bangku santai miring diwakili kotak untuk cek kontak"),
  ("bangku-baca","approx","box",None,[0.75,0.9,1.9],0.15,"bangku santai miring diwakili kotak untuk cek kontak"),
  ("payung","approx","cylinder",0.05,[0.1,2.8,0.1],0.2,"payung dek diwakili silinder tiang"),
- ("nampan","exact","cylinder",0.36,[0.72,0.035,0.72],None,None),
+ ("nampan","exact","cylinder",0.25,[0.5,0.03,0.5],None,None),
  ("rel-balkon","exact","cylinder",0.06,[10.9,0.12,0.12],None,None),
  ("kolam","approx","box",None,[3.4,0.34,2.1],0.2,"kolam foreground diwakili kotak air"),
  ("corong","approx","cylinder",1.45,[2.9,3.6,2.9],0.3,"corong diwakili silinder"),
@@ -58,13 +58,13 @@ for fr in src["data"]:
    "head_pitch_deg":0,"gaze_target":c["gaze"]}
  reach=ramp(F,148,166)*(1-ramp(F,200,220))
  gh=by["pria-santai"]["handR"]
- glass=[gh[0]+0.19,gh[1]+0.02,gh[2]] if reach>0.02 else [-3.82,0.67,-0.27]
+ glass=[gh[0]+0.23,gh[1]+0.02,gh[2]+0.12] if reach>0.02 else [-3.46,0.67,-0.27]
  th=by["pelayan"]["handL"]; ch=by["pria-makan"]["handR"]
- prop_pos={"meja-makan":[3.25,0.37,2.15],"piring":[2.66,0.77,2.76],
+ prop_pos={"meja-makan":[3.25,0.37,2.15],"piring":[2.9,0.77,2.4],
   "cangkir-toast":[ch[0]-0.13,ch[1]+0.03,ch[2]+0.06],"gelas-santai":glass,
-  "buku":[-2.05,0.68,-0.75],"bangku-santai":[-3.55,0.45,-0.35],"bangku-baca":[-2.05,0.45,-0.75],
-  "payung":[-1.45,1.4,-1.6],"nampan":[th[0]-0.34,th[1]+0.09,th[2]+0.22],
-  "rel-balkon":[0,4.05,-4.35],"kolam":[-3.7,0.17,5.5],"corong":[-2.9,10.2,-9.2]}
+  "buku":[-2.05,0.64,-0.65],"bangku-santai":[-3.2,0.45,-0.35],"bangku-baca":[-2.05,0.45,-0.75],
+  "payung":[-0.95,1.4,-2.05],"nampan":[th[0]-0.18,th[1]+0.06,th[2]+0.14],
+  "rel-balkon":[0,4.05,-4.35],"kolam":[-3.7,0.17,5.5],"corong":[-5.7,8.75,-7.6]}
  props={}
  for pid,*_ in PROPS:
   s=proj(cam,prop_pos[pid])

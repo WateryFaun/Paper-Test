@@ -62,7 +62,8 @@ export function buildShip(): { g: THREE.Group; flags: THREE.Mesh[] } {
 
   // ---- bangunan kabin: badan + 2 tingkat balkon kaca + atap ----
   const cabD = 3.1, cabZ = BALCONY.backZ + 0.25 - cabD / 2; // muka dinding z=-5,65
-  box(g, MAT.white, [11.0, 8.9, cabD], [0, 4.45, cabZ]);                 // badan utama (lebih sempit: laut terlihat di sisi)
+  box(g, flatPaint("#f7e3c2", 0.55), [11.0, 8.9, cabD], [0, 4.45, cabZ]); // badan utama krem hangat (lebih sempit: laut terlihat di sisi)
+  box(g, MAT.coral, [11.05, 0.5, 0.12], [0, 2.62, BALCONY.backZ + 0.32]); // pita koral lantai dasar
   box(g, MAT.cream, [11.4, 0.35, cabD + 0.5], [0, 9.05, cabZ]);          // atap
   box(g, MAT.teal, [11.4, 0.28, cabD + 0.5], [0, 8.82, cabZ]);
   for (const by of [2.95, 5.85]) box(g, MAT.teal, [11.05, 0.22, 0.1], [0, by, BALCONY.backZ + 0.32]); // pita warna antar tingkat
@@ -99,6 +100,8 @@ export function buildShip(): { g: THREE.Group; flags: THREE.Mesh[] } {
     box(g, MAT.white, [1.45, 1.65, 0.09], [x, 1.7, BALCONY.backZ + 0.3]);
     box(g, MAT.window, [1.28, 1.48, 0.11], [x, 1.7, BALCONY.backZ + 0.32]);
     box(g, MAT.cream, [0.45, 1.48, 0.12], [x - 0.38, 1.7, BALCONY.backZ + 0.33]);
+    box(g, MAT.teal, [1.3, 0.22, 0.3], [x, 0.82, BALCONY.backZ + 0.45]); // kotak bunga bawah jendela
+    for (let k = 0; k < 4; k++) sph(g, k % 2 ? MAT.pink : MAT.yellow, 0.09, [x - 0.45 + k * 0.3, 1.0, BALCONY.backZ + 0.5]);
   }
   box(g, MAT.teal, [1.1, 2.3, 0.1], [0.1, 1.15, BALCONY.backZ + 0.31]); // pintu tengah
 

@@ -26,9 +26,9 @@ const cam = checkCamera({ frames: FRAMES, height: HEIGHT, shot: camAt, cuts: [],
 
 const con = checkContacts({ frames: FRAMES,
   touches: [
-    { name: "tangan kanan perempuan makan di atas tepi piring (awal suapan)", from: 0, to: 14,
-      point: (F) => m(joints(eaterWPose(F), F).handR), radius: HAND_R,
-      surface: plane(plateWAt()[1] + 0.08), maxGap: 0.06 },
+    { name: "ujung sendok perempuan makan di atas makanan piring (awal suapan)", from: 0, to: 14,
+      point: (F) => { const h = m(joints(eaterWPose(F), F).handR); return [h[0] + 0.3, h[1] + 0.02, h[2] - 0.42] as P3; }, radius: 0.05,
+      surface: plane(plateWAt()[1] + 0.08), maxGap: 0.1 },
     { name: "tangan pria santai menggenggam gelas (sebelum angkat)", from: 166, to: BEATS.glassLift[0],
       point: (F) => m(joints(loungerMPose(F), F).handR), radius: HAND_R,
       surface: plane(glassAt()[1] - 0.04), maxGap: 0.06 },

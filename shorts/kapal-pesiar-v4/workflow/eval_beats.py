@@ -4,8 +4,8 @@ subprocess.run(["npx","esbuild","shorts/kapal-pesiar-v4/trace.ts","--bundle","--
  "--outfile=out/kp4-trace.cjs","--log-level=error"],check=True)
 out=subprocess.run(["node","out/kp4-trace.cjs"],capture_output=True,text=True,check=True).stdout
 d=json.loads(out)
-BEATS=[("b1",0,64,"perempuan-makan"),("b2",64,86,"pria-makan"),("b3",86,158,"pelayan"),("b4",158,186,"perempuan-baca"),("b5",186,210,"pria-santai"),
- ("b6 perempuan-balkon f212-300",210,300,"perempuan-balkon")]
+BEATS=[("b1",0,64,"perempuan-makan"),("b2",64,86,"pria-makan"),("b3",86,158,"pelayan"),("b4",158,184,"perempuan-baca"),("b5",184,202,"pria-santai"),
+ ("b6",202,300,"perempuan-balkon")]
 def proj(cam,p):
  f=[cam["target"][i]-cam["pos"][i] for i in range(3)]; n=math.sqrt(sum(x*x for x in f)); f=[x/n for x in f]
  r=[f[2]*0-f[1]*0,0,0]

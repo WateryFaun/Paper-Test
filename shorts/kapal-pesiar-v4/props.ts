@@ -75,8 +75,8 @@ export function buildProps(): THREE.Group {
   lounger(g, LOUNGE_A.at, MAT.yellow); lounger(g, LOUNGE_B.at, MAT.pink);
   roundTable(g, SIDE_TABLE.at, SIDE_TABLE.topY, SIDE_TABLE.r);
   cyl(g, MAT.woodDark, 0.045, 0.055, UMBRELLA.topY, [UMBRELLA.at[0], UMBRELLA.topY / 2, UMBRELLA.at[2]]);
-  const arm = cyl(g, MAT.woodDark, 0.035, 0.035, 1.5, [UMBRELLA.at[0] - 0.62, UMBRELLA.topY + 0.08, UMBRELLA.at[2] + 0.2], [0, 0, Math.PI / 2 - 0.18]);
-  const UC: V3m = [-3.55, UMBRELLA.topY + 0.3, -1.55]; // kanopi di atas dua bangku, bayangannya jatuh ke bangku
+  const arm = cyl(g, MAT.woodDark, 0.035, 0.035, 1.5, [UMBRELLA.at[0] - 0.62, UMBRELLA.topY + 0.08, UMBRELLA.at[2] + 0.12], [0, 0, Math.PI / 2 - 0.18]);
+  const UC: V3m = [-2.4, UMBRELLA.topY + 0.28, -2.3]; // kanopi di atas dua bangku, tiang timur di luar frame balkon
   const umb = cyl(g, MAT.coral, 0.07, UMBRELLA.r, 0.46, UC, [0, 0, 0], 12);
   umb.rotation.z = 0.14;
   const umb2 = cyl(g, MAT.white, 0.06, UMBRELLA.r * 0.58, 0.34, [UC[0] + 0.1, UC[1] + 0.2, UC[2]], [0, 0, 0], 12);
@@ -112,10 +112,12 @@ export function buildHandProps(F: number): THREE.Group {
   const m = (d: [number, number, number]): V3m => [d[0] * D_SCALE, d[1] * D_SCALE, d[2] * D_SCALE];
   // sendok BESAR di tangan kanan perempuan makan, ada makanan di ujungnya
   const spoonHand = m(eaterWPose(F).handR);
-  cyl(g, MAT.metal, 0.02, 0.02, 0.36, [spoonHand[0] - 0.03, spoonHand[1] + 0.1, spoonHand[2] + 0.1], [0.85, 0, 0.35], 10);
-  sph(g, MAT.metal, 0.065, [spoonHand[0] - 0.07, spoonHand[1] + 0.2, spoonHand[2] + 0.18], [1, 0.42, 1.45]);
-  sph(g, new THREE.MeshStandardMaterial({ color: "#f2b92e", roughness: 0.7 }), 0.048,
-    [spoonHand[0] - 0.07, spoonHand[1] + 0.235, spoonHand[2] + 0.18], [1, 0.55, 1.3]);
+  const spoonUp = ramp(spoonHand[1], 0.95, 1.3); // ujung sendok: ke makanan saat rendah, tegak di depan mulut saat suapan
+  const tip: V3m = [spoonHand[0] + 0.3 - 0.18 * spoonUp, spoonHand[1] + 0.02 + 0.18 * spoonUp, spoonHand[2] - 0.42 + 0.36 * spoonUp];
+  cyl(g, MAT.metal, 0.03, 0.03, 0.46, [(spoonHand[0] + tip[0]) / 2, (spoonHand[1] + tip[1]) / 2, (spoonHand[2] + tip[2]) / 2], [0.7 - 0.5 * spoonUp, 0, -0.8 + 0.45 * spoonUp], 10);
+  sph(g, MAT.metal, 0.09, tip, [1, 0.42, 1.45]);
+  sph(g, new THREE.MeshStandardMaterial({ color: "#f2b92e", roughness: 0.7 }), 0.065,
+    [tip[0], tip[1] + 0.035, tip[2]], [1, 0.55, 1.3]);
   // cangkir toast BESAR koral di tangan pria makan + gagang
   const cupHand = m(eaterMPose(F).handR);
   cyl(g, MAT.coral, 0.105, 0.08, 0.17, [cupHand[0] - 0.13, cupHand[1] + 0.03, cupHand[2] + 0.06], [0, 0, 0], 18); // cangkir di samping tangan, wajah bebas
@@ -125,35 +127,35 @@ export function buildHandProps(F: number): THREE.Group {
   // gelas pria santai: di meja sebelum diraih, lalu ikut tangan
   const reach = ramp(F, BEATS.glassReach[0], BEATS.glassReach[1]) * (1 - ramp(F, 182, 202));
   const glassHand = m(loungerMPose(F).handR), glassHome = glassAt();
-  const gp: V3m = reach > 0.02 ? [glassHand[0] + 0.19, glassHand[1] + 0.02, glassHand[2]] : glassHome; // gelas di sisi genggaman
-  cyl(g, MAT.glass, 0.09, 0.07, 0.26, gp, [0, 0, 0], 18);
-  cyl(g, new THREE.MeshStandardMaterial({ color: "#f2762e", roughness: 0.3 }), 0.082, 0.065, 0.2,
+  const gp: V3m = reach > 0.02 ? [glassHand[0] + 0.23, glassHand[1] + 0.02, glassHand[2] + 0.12] : glassHome; // gelas di sisi genggaman
+  cyl(g, MAT.glass, 0.08, 0.065, 0.26, gp, [0, 0, 0], 18);
+  cyl(g, new THREE.MeshStandardMaterial({ color: "#f2762e", roughness: 0.3 }), 0.073, 0.06, 0.2,
     [gp[0], gp[1] - 0.02, gp[2]], [0, 0, 0], 18);
   sph(g, MAT.coral, 0.055, [gp[0] - 0.09, gp[1] + 0.1, gp[2] + 0.03]); // jeruk di bibir gelas sisi luar
   cyl(g, MAT.teal, 0.016, 0.016, 0.3, [gp[0] - 0.04, gp[1] + 0.18, gp[2]], [0, 0, 0.3], 8); // sedotan menjauhi wajah
   // buku TERBUKA besar di dua tangan + halaman yang benar-benar berbalik
   const rp = readerWPose(F);
   const bc: V3m = [(m(rp.handL)[0] + m([rp.handR[0], 0, 0])[0]) / 2 - 0.0, 0.82, LOUNGE_B.at[2] + 0.45];
-  const bk = new THREE.Group(); bk.position.set(LOUNGE_B.at[0], 0.68, LOUNGE_B.at[2] + 0.06);
+  const bk = new THREE.Group(); bk.position.set(LOUNGE_B.at[0], 0.64, LOUNGE_B.at[2] + 0.1);
   bk.rotation.x = -0.62; g.add(bk);
-  const coverL = box(bk, MAT.navy, [0.3, 0.42, 0.035], [-0.15, 0, -0.02]); coverL.rotation.y = 0.32;
-  const coverR = box(bk, MAT.navy, [0.3, 0.42, 0.035], [0.15, 0, -0.02]); coverR.rotation.y = -0.32;
-  const pageL = box(bk, MAT.white, [0.27, 0.39, 0.02], [-0.14, 0, 0.005]); pageL.rotation.y = 0.32;
-  const pageR = box(bk, MAT.white, [0.27, 0.39, 0.02], [0.14, 0, 0.005]); pageR.rotation.y = -0.32;
+  const coverL = box(bk, MAT.navy, [0.26, 0.38, 0.035], [-0.13, 0, -0.02]); coverL.rotation.y = 0.32;
+  const coverR = box(bk, MAT.navy, [0.26, 0.38, 0.035], [0.13, 0, -0.02]); coverR.rotation.y = -0.32;
+  const pageL = box(bk, MAT.white, [0.23, 0.35, 0.02], [-0.12, 0, 0.005]); pageL.rotation.y = 0.32;
+  const pageR = box(bk, MAT.white, [0.23, 0.35, 0.02], [0.12, 0, 0.005]); pageR.rotation.y = -0.32;
   for (let i = 0; i < 4; i++) { // garis teks terbaca HP
-    const t1 = box(bk, MAT.teal, [0.19, 0.025, 0.012], [-0.15, 0.12 - i * 0.08, 0.03]); t1.rotation.y = 0.32;
-    const t2 = box(bk, MAT.teal, [0.19, 0.025, 0.012], [0.15, 0.12 - i * 0.08, 0.03]); t2.rotation.y = -0.32;
+    const t1 = box(bk, MAT.teal, [0.16, 0.025, 0.012], [-0.13, 0.11 - i * 0.07, 0.03]); t1.rotation.y = 0.32;
+    const t2 = box(bk, MAT.teal, [0.16, 0.025, 0.012], [0.13, 0.11 - i * 0.07, 0.03]); t2.rotation.y = -0.32;
   }
   const cyc = ((F + 30) % 78) / 78;
   const flip = Math.min(1, Math.max(0, (cyc - 0.55) / 0.33));
   const hinge = new THREE.Group(); hinge.position.set(0, 0, 0.02); bk.add(hinge);
   hinge.rotation.y = -0.32 - flip * (Math.PI - 0.64) * (cyc > 0.55 ? 1 : 0);
-  if (cyc > 0.55) { const fp = box(hinge, MAT.cream, [0.27, 0.39, 0.015], [0.135, 0, 0]); }
+  if (cyc > 0.55) { const fp = box(hinge, MAT.cream, [0.23, 0.35, 0.015], [0.115, 0, 0]); }
   // nampan pelayan di tangan kiri + dua gelas
   const trayHand = m(waiterPose(F).handL);
-  cyl(g, MAT.metal, 0.36, 0.36, 0.035, [trayHand[0] - 0.34, trayHand[1] + 0.09, trayHand[2] + 0.22], [0, 0, 0], 24); // nampan di tepi genggaman
-  cyl(g, MAT.glass, 0.05, 0.04, 0.15, [trayHand[0] - 0.42, trayHand[1] + 0.12, trayHand[2] + 0.2], [0, 0, 0], 14);
-  cyl(g, MAT.glass, 0.05, 0.04, 0.15, [trayHand[0] - 0.17, trayHand[1] + 0.12, trayHand[2] + 0.26], [0, 0, 0], 14);
+  cyl(g, MAT.metal, 0.25, 0.25, 0.03, [trayHand[0] - 0.18, trayHand[1] + 0.06, trayHand[2] + 0.14], [0, 0, 0], 24); // nampan kecil di atas genggaman sisi bahu
+  cyl(g, MAT.glass, 0.05, 0.04, 0.15, [trayHand[0] - 0.26, trayHand[1] + 0.1, trayHand[2] + 0.1], [0, 0, 0], 14);
+  cyl(g, MAT.glass, 0.05, 0.04, 0.15, [trayHand[0] - 0.1, trayHand[1] + 0.1, trayHand[2] + 0.2], [0, 0, 0], 14);
   // minuman perempuan pagar
   const railHand = m(railWPose(F).handR);
   cyl(g, MAT.glass, 0.055, 0.045, 0.17, [railHand[0], railHand[1] + 0.03, railHand[2]], [0, 0, 0], 16);
