@@ -194,7 +194,7 @@ export function balcWPose(f: number): Pose3 {
   const wave = ramp(f, BEATS.waveStart, BEATS.waveStart + 14);
   const handL = D3(balconyRailGrip()); handL[1] += m2D(HAND_R) + 0.01; // tangan di atas rel kaca
   const restR = local(at, turn, 0.6, 0.62, 0.44);
-  const waveR = local(at, turn, 0.72 + 0.12 * Math.sin(f / 4.2), 1.68, 0.46);
+  const waveR = local(at, turn, 0.78 + 0.1 * Math.sin(f / 4.2), 1.78, 0.42);
   const handR = mix3(restR, waveR, wave);
   let face = faceChange(
     { eyes: "O", mouth: "smile", brows: { ang: 0.12, height: 0.05 }, eyesY: 0.02 },

@@ -63,8 +63,8 @@ export const PLANTERS: V3m[] = [[-6.1, 0, 2.9], [6.15, 0, -3.9], [-1.4, 0, 4.6],
 export const DECK_LAMPS: V3m[] = [[-6.2, 0, -1.6], [6.2, 0, 1.2]];
 
 // ---------- latar jauh ----------
-export const ISLAND: V3m = [-46, 0, -58];
-export const SAILBOAT: V3m = [34, 0, -44];
+export const ISLAND: V3m = [-72, 0, -88];
+export const SAILBOAT: V3m = [46, 0, -62];
 export const SEA_Y = -3.4; // permukaan laut di bawah dek
 
 // ---------- waktu (frame) ----------
