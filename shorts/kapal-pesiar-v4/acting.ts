@@ -72,7 +72,7 @@ export function eaterWPose(f: number): Pose3 {
   handR[0] = restHand[0]; handR[1] = restHand[1]; handR[2] = restHand[2];
   const smile = ramp(f, 46, 60);
   const handL = mix3(local(hips0, turn, -0.35, 0.52, 0.85),
-    local(hips0, turn, -0.72, 1.05 + 0.12 * Math.sin(f / 5), 0.7), smile * (1 - spoon)); // tangan bebas terangkat gestur senang sesudah suapan
+    local(hips0, turn, -0.88, 1.08 + 0.12 * Math.sin(f / 5), 0.32), smile * (1 - spoon)); // gestur jauh dari piring // tangan bebas terangkat gestur senang sesudah suapan
   let face = faceChange(
     { eyes: "O", mouth: "o", mouthOpen: 0.3 + 0.7 * spoon, mouthScale: 1 + 0.35 * spoon, brows: { ang: 0.18, height: 0.1 }, eyesY: 0.24 - 0.18 * spoon },
     { eyes: "arc", mouth: "laugh", mouthOpen: 1, mouthScale: 1.45, brows: { ang: 0.3, height: 0.16 }, eyesY: -0.02 }, smile * (1 - spoon));
@@ -155,7 +155,7 @@ export function waiterPose(f: number): Pose3 {
     local(w.hips, turn, 0.68 + 0.1 * Math.sin(f / 4), 1.74, 0.18), greet); // tangan bebas melambai menyapa tamu bangku
   let face: Face = f >= 112 && f < 158 ? { eyes: "arc", mouth: "laugh", mouthOpen: 1, mouthScale: 1.45, brows: { ang: 0.3, height: 0.15 }, eyesY: -0.02 } : { eyes: "O", mouth: "smile", mouthOpen: 0.2 + 0.4 * Math.abs(Math.sin(f / 19)), mouthScale: 1.1 + 0.25 * Math.abs(Math.sin(f / 19)), brows: { ang: 0.14, height: 0.07 }, eyesY: 0.02 };
   face = { ...face, blink: blinkAt(f, [92, 232]) };
-  return { hips: w.hips, turn, lean: [0, 0.04 * w.env], footR: w.footR, footL: w.footL, handR, handL,
+  return { hips: add(w.hips, sway(f, 3.3)), turn, lean: [0, 0.04 * w.env], footR: w.footR, footL: w.footL, handR, handL,
     elbowPoleR: dl(turn, 2.2, 0.8, -0.6), elbowPoleL: dl(turn, -1.2, -0.7, -0.3),
     kneePoleR: dl(turn, 0.2, 0, 1), kneePoleL: dl(turn, -0.2, 0, 1),
     head: { turn: mix(0.15, 0.55, greet), tilt: 0.06 * greet, dy: 0.02 * Math.sin(f / 11) }, face }; // gaze tegas ke bangku tujuan
