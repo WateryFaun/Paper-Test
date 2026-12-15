@@ -1,0 +1,29 @@
+// Kapal Pesiar v4 · LIGHTS — siang Version Six: matahari hangat kuat dari kanan-atas-depan,
+// fill langit biru rendah (bayangan biru terbaca), langit painted kit, laut turquoise.
+// Glow HANYA di sumber cahaya (halo matahari di paintedSky); benda lain tidak mengkilap sendiri.
+import * as THREE from "three";
+import { palette, mountLight, paintedSky, fog, type Light } from "../../kit/light";
+import type { SeaColors } from "../../kit/sea";
+
+export const DAY = {
+  sun: [0.55, 0.85, 0.45] as [number, number, number],
+  strength: 3.4, fill: 0.5, warm: "#ffe3b8", soft: 1.6,
+  skyCol: "#dbe6fa", groundCol: "#f3dcbc",
+  skyTop: "#3d8fe0", horizon: "#ffd9b0", halo: 0.8,
+  fog: [90, 900] as [number, number],
+  sea: { near: "#0a93ac", far: "#22bcc6", crest: "#5fe6e0", sky: "#3aa4e4", horizon: "#a6e6ea",
+    foam: "#ffffff", stroke: 1, sunGlint: 0.7, fog: "#c4e6ee", fogD: [220, 1600], warm: 0.1 } as SeaColors,
+  character: { shadow: "#2e3a78", shadowStrength: 0.55, shadowLength: 1.3,
+    color: "#ffd6b0", ambient: "#b8a6cc" },
+};
+
+export type Lights = { light: Light; sunDir: THREE.Vector3 };
+export const mountLights = (scene: THREE.Scene, gl: THREE.WebGLRenderer): Lights => {
+  const P = palette("#f7f3ea", "#2e6f8e", "#e85d4a");
+  P.skyTop = new THREE.Color(DAY.skyTop); P.horizon = new THREE.Color(DAY.horizon);
+  const light = mountLight(scene, gl, P, { sun: DAY.sun, strength: DAY.strength, fill: DAY.fill,
+    warm: DAY.warm, soft: DAY.soft, map: 4096, skyCol: DAY.skyCol, groundCol: DAY.groundCol });
+  paintedSky(scene, P, light.sunDir, { halo: DAY.halo });
+  fog(scene, P, DAY.fog[0], DAY.fog[1]);
+  return { light, sunDir: light.sunDir };
+};
