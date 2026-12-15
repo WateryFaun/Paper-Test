@@ -8,13 +8,13 @@ import { DECK, BALCONY, FUNNEL, MAST, AWNING, LIFE_RINGS, SEA_Y, type V3m } from
 export const MAT = {
   deck: paintedWood({ base: "#dfb47c", metres: 1.4, box: false, width: 0.14, len: 0, nails: false, grain: 1.1, edge: 0.25 }),
   woodDark: paintedWood({ base: "#9a6a3e", metres: 0.7, box: false, width: 0.1, len: 0, nails: false, grain: 1.3, edge: 0.2 }),
-  white: flatPaint("#f7f3ea", 0.55), cream: flatPaint("#f2e4c8", 0.6),
+  white: flatPaint("#fffaf0", 0.55), cream: flatPaint("#f2e4c8", 0.6),
   teal: flatPaint("#1f7a8c", 0.5), navy: flatPaint("#27409a", 0.5),
   coral: flatPaint("#e85d4a", 0.55), yellow: flatPaint("#f2b92e", 0.55),
   pink: flatPaint("#e83e8c", 0.55), green: flatPaint("#2e9e5b", 0.6),
   leaf: flatPaint("#2f8f4e", 0.75), leaf2: flatPaint("#57b368", 0.75),
   metal: paintedMetal("#8a94a4", { rough: 0.35, metal: 0.4 }),
-  glass: new THREE.MeshStandardMaterial({ color: "#9fd4e8", roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.38 }),
+  glass: new THREE.MeshStandardMaterial({ color: "#bfe6f2", roughness: 0.15, metalness: 0.1, transparent: true, opacity: 0.16 }),
   window: new THREE.MeshStandardMaterial({ color: "#2c5f7c", roughness: 0.2, metalness: 0.15 }),
   hull: flatPaint("#f4f1e8", 0.5), hullStripe: flatPaint("#d92b20", 0.5),
 };
@@ -69,21 +69,21 @@ export function buildShip(): { g: THREE.Group; flags: THREE.Mesh[] } {
     box(g, MAT.deck, [13.2, 0.16, 1.7], [0, floorY - 0.08, BALCONY.frontZ - 0.8]); // lantai balkon
     box(g, MAT.white, [13.2, 0.22, 0.18], [0, floorY - 0.2, BALCONY.frontZ + 0.02]);
     // rel kaca balkon: panel kaca + rel atas kayu (titik genggam layout di rel ini)
-    const glass = box(g, MAT.glass, [13.2, 0.82, 0.05], [0, floorY + 0.55, BALCONY.frontZ]);
+    const glass = box(g, MAT.glass, [13.2, 0.68, 0.05], [0, floorY + 0.48, BALCONY.frontZ]);
     glass.castShadow = false;
     cyl(g, MAT.woodDark, 0.05, 0.05, 13.2, [0, floorY + BALCONY.railTop, BALCONY.frontZ], [0, 0, Math.PI / 2]);
     for (let x = -6.4; x <= 6.41; x += 1.6) cyl(g, MAT.metal, 0.028, 0.028, 1.0, [x, floorY + 0.5, BALCONY.frontZ]);
     // pintu kaca + jendela tiap kabin, pembatas antar balkon
     for (let i = 0; i < 6; i++) {
       const x = -5.5 + i * 2.2;
-      box(g, MAT.window, [1.15, 2.15, 0.08], [x, floorY + 1.12, BALCONY.backZ + 0.82]);
-      box(g, MAT.white, [1.3, 0.1, 0.1], [x, floorY + 2.24, BALCONY.backZ + 0.82]);
+      box(g, MAT.window, [1.15, 2.15, 0.08], [x, floorY + 1.12, BALCONY.frontZ + 0.06]);
+      box(g, MAT.teal, [1.3, 0.1, 0.1], [x, floorY + 2.24, BALCONY.frontZ + 0.06]);
       if (i < 5) box(g, MAT.cream, [0.09, 1.5, 1.55], [x + 1.1, floorY + 0.75, BALCONY.frontZ - 0.78]);
     }
   }
   // jendela lantai dasar kabin (di belakang dek terbuka)
-  for (let i = 0; i < 7; i++) box(g, MAT.window, [1.3, 1.5, 0.08], [-5.7 + i * 1.9, 1.7, BALCONY.backZ + 0.82]);
-  box(g, MAT.teal, [1.1, 2.3, 0.1], [0.1, 1.15, BALCONY.backZ + 0.82]); // pintu tengah
+  for (let i = 0; i < 7; i++) box(g, MAT.window, [1.3, 1.5, 0.08], [-5.7 + i * 1.9, 1.7, BALCONY.frontZ + 0.06]);
+  box(g, MAT.teal, [1.1, 2.3, 0.1], [0.1, 1.15, BALCONY.frontZ + 0.06]); // pintu tengah
 
   // ---- cerobong besar di belakang atap ----
   cyl(g, MAT.white, FUNNEL.r, FUNNEL.r * 1.08, FUNNEL.h, [FUNNEL.at[0], FUNNEL.baseY + FUNNEL.h / 2, FUNNEL.at[2]], [0, 0, 0], 28);
@@ -101,15 +101,15 @@ export function buildShip(): { g: THREE.Group; flags: THREE.Mesh[] } {
       const t = i / n, p: V3m = [a[0] + (b[0] - a[0]) * t,
         a[1] + (b[1] - a[1]) * t - sag * Math.sin(t * Math.PI), a[2] + (b[2] - a[2]) * t];
       if (i < n) {
-        const f = new THREE.Mesh(new THREE.ConeGeometry(0.13, 0.34, 4), flagCols[i % flagCols.length]);
-        f.position.set(p[0], p[1] - 0.17, p[2]); f.rotation.x = Math.PI; f.castShadow = true;
+        const f = new THREE.Mesh(new THREE.ConeGeometry(0.09, 0.24, 4), flagCols[i % flagCols.length]);
+        f.position.set(p[0], p[1] - 0.12, p[2]); f.rotation.x = Math.PI; f.castShadow = true;
         g.add(f); flags.push(f);
       }
     }
   };
-  bunt([MAST[0], 6.3, MAST[2]], [0.5, 8.9, BALCONY.backZ + 0.8], 0.7, 16);
+  bunt([MAST[0], 6.3, MAST[2]], [6.4, 8.9, BALCONY.frontZ], 0.4, 10);
   bunt([MAST[0], 6.3, MAST[2]], [DECK.railX, 1.2, 4.6], 0.5, 12);
-  bunt([-6.2, 3.4, -4.2], [MAST[0], 6.3, MAST[2]], 0.9, 20);
+  bunt([-6.2, 3.4, -4.2], [-6.4, 8.9, BALCONY.frontZ], 0.4, 12);
   cyl(g, MAT.woodDark, 0.05, 0.08, 3.4, [-6.2, 1.7, -4.2]);
 
   // ---- awning kafe bergaris ----

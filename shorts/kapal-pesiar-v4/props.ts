@@ -57,8 +57,8 @@ export function buildProps(): THREE.Group {
   const g = new THREE.Group();
   // meja makan utama + kursi + hidangan
   roundTable(g, TABLE.at, TABLE.topY, TABLE.r);
-  chair(g, [2.45, 0, 2.62], 0.65 + Math.PI, MAT.teal);
-  chair(g, [3.95, 0, 1.72], -0.55 + Math.PI, MAT.coral);
+  chair(g, [2.45, 0, 2.62], 0.65, MAT.teal);
+  chair(g, [3.95, 0, 1.72], -0.55, MAT.coral);
   plate(g, plateWAt(), "#f2b92e"); plate(g, plateMAt(), "#e85d4a");
   cyl(g, MAT.white, 0.07, 0.055, 0.11, cupAt(), [0, 0, 0], 16);
   sph(g, MAT.green, 0.16, [3.28, TABLE.topY + 0.1, 1.85], [1, 0.7, 1]); // salad tengah
@@ -80,8 +80,8 @@ export function buildProps(): THREE.Group {
   for (let i = 0; i < 3; i++) cyl(g, MAT.metal, 0.025, 0.025, 0.55, [POOL.at[0] - POOL.w / 2 + 0.25, POOL.rimY + 0.28, POOL.at[2] - 0.3 + i * 0.3], [0, 0, Math.PI / 2]);
   // kafe belakang
   roundTable(g, CAFE.at, CAFE.topY, CAFE.r);
-  chair(g, [4.05, 0, -2.98], -0.45 + Math.PI, MAT.green);
-  chair(g, [5.35, 0, -3.68], 0.5 + Math.PI, MAT.yellow);
+  chair(g, [4.05, 0, -2.98], -0.45, MAT.green);
+  chair(g, [5.35, 0, -3.68], 0.5, MAT.yellow);
   plate(g, [4.5, CAFE.topY + 0.03, -3.15], "#7a4a9e");
   // tanaman, lampu, foreground terpotong
   for (const p of PLANTERS) planter(g, p);

@@ -59,7 +59,7 @@ export const balconyRailGrip = (): V3m => [BALC_W_AT[0] - 0.15, BALCONY.floorY +
 export const FUNNEL = { at: [-2.9, 0, -9.2] as V3m, baseY: 8.4, r: 1.45, h: 3.6 };
 export const MAST: V3m = [6.0, 0, -4.1];
 export const LIFE_RINGS: V3m[] = [[-6.72, 1.35, 0.4], [6.72, 1.35, 2.6], [-6.72, 1.35, -3.2]];
-export const PLANTERS: V3m[] = [[-5.9, 0, -4.0], [0.2, 0, -4.05], [-1.4, 0, 3.9], [6.1, 0, 4.6]];
+export const PLANTERS: V3m[] = [[-6.1, 0, 2.9], [6.15, 0, -3.9], [-1.4, 0, 4.6], [6.1, 0, 4.6]];
 export const DECK_LAMPS: V3m[] = [[-6.2, 0, -1.6], [6.2, 0, 1.2]];
 
 // ---------- latar jauh ----------
@@ -102,12 +102,12 @@ const KEYS: { f: number; pos: V3m; target: V3m; fov: number }[] = [
   { f: 36,  pos: [1.5, 2.0, 6.1],   target: [3.2, 1.05, 2.15],  fov: 46 },
   { f: 74,  pos: [1.65, 1.95, 5.85], target: [3.2, 1.05, 2.15], fov: 45 },
   { f: 96,  pos: [-0.3, 2.6, 5.4],  target: [-2.5, 1.0, -0.1],  fov: 49 },
-  { f: 126, pos: [-1.05, 1.8, 3.2], target: [-3.05, 0.95, -0.4], fov: 45 },
-  { f: 160, pos: [-1.2, 1.85, 3.0], target: [-2.95, 0.95, -0.4], fov: 45 },
+  { f: 126, pos: [-0.8, 1.85, 3.4], target: [-2.8, 0.95, -0.4], fov: 46 },
+  { f: 160, pos: [-0.95, 1.9, 3.2], target: [-2.75, 0.95, -0.4], fov: 46 },
   { f: 186, pos: [0.1, 3.7, 0.8],   target: [1.5, 4.2, -4.6],   fov: 48 },
-  { f: 216, pos: [0.7, 4.55, -0.8], target: [1.65, 4.3, -4.65], fov: 43 },
-  { f: 252, pos: [0.85, 4.6, -1.0], target: [1.65, 4.3, -4.65], fov: 42 },
-  { f: 299, pos: [3.6, 5.6, 8.2],   target: [-0.3, 3.2, -3.4],  fov: 52 },
+  { f: 216, pos: [0.55, 4.75, 0.7], target: [1.65, 4.15, -4.65], fov: 44 },
+  { f: 252, pos: [0.7, 4.8, 0.5], target: [1.65, 4.15, -4.65], fov: 43 },
+  { f: 299, pos: [5.4, 7.0, 13.8],  target: [-0.6, 2.7, -3.2], fov: 52 },
 ];
 const smooth = (x: number) => { const t = Math.min(1, Math.max(0, x)); return t * t * (3 - 2 * t); };
 const lerp3 = (a: V3m, b: V3m, t: number): V3m => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];

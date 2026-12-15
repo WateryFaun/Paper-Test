@@ -7,9 +7,9 @@ import type { SeaColors } from "../../kit/sea";
 
 export const DAY = {
   sun: [0.55, 0.85, 0.45] as [number, number, number],
-  strength: 3.4, fill: 0.5, warm: "#ffe3b8", soft: 1.6,
+  strength: 3.4, fill: 0.65, warm: "#ffe3b8", soft: 1.6,
   skyCol: "#dbe6fa", groundCol: "#f3dcbc",
-  skyTop: "#3d8fe0", horizon: "#ffd9b0", halo: 0.8,
+  skyTop: "#2f7fd6", horizon: "#d8eef7", halo: 0.45,
   fog: [90, 900] as [number, number],
   sea: { near: "#0a93ac", far: "#22bcc6", crest: "#5fe6e0", sky: "#3aa4e4", horizon: "#a6e6ea",
     foam: "#ffffff", stroke: 1, sunGlint: 0.7, fog: "#c4e6ee", fogD: [220, 1600], warm: 0.1 } as SeaColors,

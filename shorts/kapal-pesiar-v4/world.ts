@@ -56,7 +56,7 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
   gl.toneMappingExposure = 1.0; gl.localClippingEnabled = true;
   const L = mountLights(scene, gl);
   const root = new THREE.Group(); scene.add(root);
-  const sea = new Sea(root); sea.roll = 0.35;
+  const sea = new Sea(root); sea.roll = 0.35; sea.mesh.position.y = SEA_Y;
   const ship = buildShip();
   const deck = new THREE.Group(); deck.add(ship.g); deck.add(buildProps());
   root.add(deck);
@@ -64,7 +64,7 @@ export const mountWorld = (scene: THREE.Scene, gl: THREE.WebGLRenderer) => {
   const gulls = Array.from({ length: 7 }, (_, i) => {
     const gu = gull(); gu.userData.seed = i * 1.37; root.add(gu); return gu;
   });
-  inkOutline(deck, { width: 0.016, min: 3, max: 6.5 });
+  inkOutline(deck, { width: 0.016, min: 3, max: 6.5, filter: (mm) => !(mm.material as THREE.Material).transparent });
   INK.color.set("#2e1a10");
   const chars = new THREE.Group(); chars.scale.setScalar(D_SCALE); deck.add(chars);
   let handProps: THREE.Group | null = null;
