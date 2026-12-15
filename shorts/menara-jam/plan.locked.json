@@ -1,0 +1,234 @@
+{
+  "schema": "rcm2-plan/1",
+  "film_id": "menara-jam-contoh",
+  "kind": "test",
+  "round": 3,
+  "previous_manifest_sha256": "8bcccd2fd86816fa120ddd9e694f8a87650e644022f4a9ddf434e0b40198ca10",
+  "fps": 30,
+  "total_frames": 300,
+  "preview": {
+    "width": 540,
+    "height": 960
+  },
+  "final": {
+    "width": 720,
+    "height": 1280
+  },
+  "characters": [
+    {
+      "id": "penjaga",
+      "role": "hero",
+      "system": "wink"
+    },
+    {
+      "id": "anak",
+      "role": "support",
+      "system": "wink"
+    }
+  ],
+  "props": [
+    {
+      "id": "menara",
+      "shape_kind": "box",
+      "tier": "approx",
+      "error_bound_m": 0.5,
+      "approx_reason": "menara skin parametrik lathe diwakili kotak untuk cek kontak"
+    },
+    {
+      "id": "lampu-depan",
+      "shape_kind": "cylinder",
+      "tier": "exact"
+    },
+    {
+      "id": "peti",
+      "shape_kind": "box",
+      "tier": "approx",
+      "error_bound_m": 0.3,
+      "approx_reason": "tumpukan peti diwakili satu kotak"
+    },
+    {
+      "id": "gerobak",
+      "shape_kind": "box",
+      "tier": "approx",
+      "error_bound_m": 0.3,
+      "approx_reason": "gerobak pasar diwakili kotak"
+    },
+    {
+      "id": "bangku",
+      "shape_kind": "box",
+      "tier": "approx",
+      "error_bound_m": 0.2,
+      "approx_reason": "bangku diwakili kotak"
+    },
+    {
+      "id": "tali",
+      "shape_kind": "cylinder",
+      "tier": "exact"
+    },
+    {
+      "id": "lonceng",
+      "shape_kind": "cylinder",
+      "tier": "exact"
+    },
+    {
+      "id": "muka-jam",
+      "shape_kind": "cylinder",
+      "tier": "exact"
+    }
+  ],
+  "world": {
+    "system": "wink",
+    "place_type": "outdoor plaza kota golden hour dengan menara jam",
+    "depth_m": 30,
+    "foreground_props": 4,
+    "layers": 5,
+    "hero_kind": "parametric_skin",
+    "geography": "penjaga dan anak di plaza batu, menara jam menjulang di belakang tengah, lampu dan peti foreground terpotong bingkai, gerobak dan bangku lapis tengah, atap rumah dan bukit latar"
+  },
+  "lighting": {
+    "system": "version6",
+    "preset": "golden",
+    "glow_sources": [
+      "matahari",
+      "lampu plaza",
+      "muka jam",
+      "jendela hangat"
+    ],
+    "key_direction": [
+      -0.68,
+      0.34,
+      0.42
+    ]
+  },
+  "camera": {
+    "system": "wink",
+    "continuous": true,
+    "never_stops": true,
+    "fov_start": 58,
+    "fov_end": 50,
+    "pattern": "pola tunjuk Rick: zoom in tepat ke subjek bahasan lalu zoom out perlahan berpindah ke pelaku"
+  },
+  "caption": {
+    "style": "alex",
+    "font": "Archivo Black",
+    "y": 0.704,
+    "one_word": true
+  },
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 96,
+      "subject_id": "penjaga",
+      "framing_mode": "pair",
+      "framing_anchor": "torso",
+      "gag": {
+        "action": "kamera zoom in tepat ke tali di tangan penjaga menarik tiga kali makin dalam",
+        "subject_id": "penjaga",
+        "prop_id": "tali",
+        "trigger_word": "lagi!",
+        "trigger_frame": 84,
+        "before": "tali kendur, jarum jam diam",
+        "after": "tarikan ketiga penuh, badan penjaga condong"
+      }
+    },
+    {
+      "id": "b2",
+      "start_frame": 96,
+      "end_frame": 164,
+      "subject_id": "lonceng",
+      "framing_mode": "pair",
+      "framing_anchor": "torso",
+      "gag": {
+        "action": "kamera zoom in tepat ke lonceng bunyi berayun lalu ditahan, merpati beterbangan",
+        "subject_id": "lonceng",
+        "prop_id": "lonceng",
+        "trigger_word": "bunyi!",
+        "trigger_frame": 130,
+        "before": "lonceng diam",
+        "after": "lonceng berayun besar"
+      }
+    },
+    {
+      "id": "b3",
+      "start_frame": 164,
+      "end_frame": 214,
+      "subject_id": "muka-jam",
+      "framing_mode": "pair",
+      "framing_anchor": "torso",
+      "gag": {
+        "action": "kamera turun pendek di menara zoom in tepat ke muka jam, jarum berputar, ditahan",
+        "subject_id": "muka-jam",
+        "prop_id": "muka-jam",
+        "trigger_word": "berputar!",
+        "trigger_frame": 182,
+        "before": "jarum jam mati",
+        "after": "jarum berputar"
+      }
+    },
+    {
+      "id": "b4",
+      "start_frame": 214,
+      "end_frame": 300,
+      "subject_id": "penjaga",
+      "framing_mode": "pair",
+      "framing_anchor": "torso",
+      "gag": {
+        "action": "kamera zoom out perlahan berpindah ke penjaga bangga dan anak bersorak",
+        "subject_id": "penjaga",
+        "prop_id": "lampu-depan",
+        "trigger_word": "lagi!",
+        "trigger_frame": 258,
+        "before": "keduanya kaget",
+        "after": "penjaga tertawa bangga, anak bersorak"
+      }
+    }
+  ],
+  "shots": [
+    {
+      "id": "s1",
+      "start_frame": 0,
+      "end_frame": 300
+    }
+  ],
+  "cuts": [],
+  "contact_intents": [],
+  "sound": {
+    "mode": "music_sfx",
+    "camera_whoosh": false,
+    "sfx_events": [
+      {
+        "name": "bed perkusi contoh sintesis mulai",
+        "frame": 0
+      },
+      {
+        "name": "nada contoh lonceng bunyi",
+        "frame": 96
+      },
+      {
+        "name": "nada contoh sorak akhir",
+        "frame": 246
+      }
+    ]
+  },
+  "licences": [
+    {
+      "asset": "sistem karakter/world/kamera Wink cartoon-shorts-kit",
+      "source": "salinan kerja paper-test kit",
+      "licence": "sesuai LICENSE kit"
+    },
+    {
+      "asset": "font Archivo Black",
+      "source": "public/ArchivoBlack-Regular.ttf",
+      "licence": "SIL Open Font License 1.1"
+    },
+    {
+      "asset": "bed perkusi contoh sintesis",
+      "source": "skill-kedua/library",
+      "licence": "buatan sendiri"
+    }
+  ],
+  "render_budget_hours": 0.5,
+  "locked": true,
+  "plan_sha256": "b3b4487aa36e8325a9375a96dad27eaeae8f80a5b8a737e8ac4d13ab949617f8"
+}

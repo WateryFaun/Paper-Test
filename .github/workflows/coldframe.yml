@@ -24,6 +24,9 @@ on:
       frame-timeout:
         description: Milliseconds per frame
         default: "240000"
+      chunk-timeout:
+        description: Minutes one machine may render (GitHub max 360)
+        default: "360"
 
 jobs:
   render:
@@ -36,3 +39,7 @@ jobs:
       entry-point: ${{ inputs.entry-point }}
       extra-args: ${{ inputs.extra-args }}
       frame-timeout: ${{ fromJSON(inputs.frame-timeout) }}
+      chunk-timeout: ${{ fromJSON(inputs.chunk-timeout) }}
+      min-frames-per-chunk: 60
+      concurrency: "100%"
+      gl: swangle

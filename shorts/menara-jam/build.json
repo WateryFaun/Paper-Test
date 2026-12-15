@@ -1,0 +1,66 @@
+{
+ "schema": "rcm2-build/1",
+ "film_id": "menara-jam-contoh",
+ "scene": {
+  "path": "shorts/menara-jam/MenaraJam.tsx",
+  "sha256": "7a309c41e33eaf04975a414d61e24eb90ca55fe2d73d839ffd384406a0a29d04"
+ },
+ "characters": [
+  {
+   "id": "penjaga"
+  },
+  {
+   "id": "anak"
+  }
+ ],
+ "props": [
+  {
+   "id": "menara",
+   "shape_kind": "box",
+   "tier": "approx",
+   "error_bound_m": 0.5,
+   "approx_reason": "menara skin parametrik lathe diwakili kotak untuk cek kontak"
+  },
+  {
+   "id": "lampu-depan",
+   "shape_kind": "cylinder",
+   "tier": "exact"
+  },
+  {
+   "id": "peti",
+   "shape_kind": "box",
+   "tier": "approx",
+   "error_bound_m": 0.3,
+   "approx_reason": "tumpukan peti diwakili satu kotak"
+  },
+  {
+   "id": "gerobak",
+   "shape_kind": "box",
+   "tier": "approx",
+   "error_bound_m": 0.3,
+   "approx_reason": "gerobak pasar diwakili kotak"
+  },
+  {
+   "id": "bangku",
+   "shape_kind": "box",
+   "tier": "approx",
+   "error_bound_m": 0.2,
+   "approx_reason": "bangku diwakili kotak"
+  },
+  {
+   "id": "tali",
+   "shape_kind": "cylinder",
+   "tier": "exact"
+  },
+  {
+   "id": "lonceng",
+   "shape_kind": "cylinder",
+   "tier": "exact"
+  },
+  {
+   "id": "muka-jam",
+   "shape_kind": "cylinder",
+   "tier": "exact"
+  }
+ ]
+}
