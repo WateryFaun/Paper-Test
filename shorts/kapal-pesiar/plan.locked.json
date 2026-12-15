@@ -1,0 +1,397 @@
+{
+  "beats": [
+    {
+      "contact_intents": [
+        {
+          "character": "perempuan-makan",
+          "grip_source": "layout_function",
+          "prop": "piring"
+        }
+      ],
+      "end_frame": 95,
+      "framing_anchor": "torso",
+      "framing_mode": "single",
+      "gag": {
+        "action": "menyuap makanan dari piring",
+        "after": "suapan masuk mulut dan ia tersenyum",
+        "before": "sendok di atas piring",
+        "prop_id": "piring",
+        "subject_id": "perempuan-makan",
+        "trigger_frame": 45,
+        "trigger_word": "makan"
+      },
+      "gag_touch": true,
+      "gaze_target": "piring",
+      "id": "b1",
+      "motion_reason": "perempuan menyuap makanan dari piring ke mulut lalu tersenyum ke pasangannya, pasangan mengangkat gelas menjawabnya",
+      "start_frame": 0,
+      "subject_hold_frames": 25,
+      "subject_id": "perempuan-makan",
+      "subject_min_height_frac": 0.3
+    },
+    {
+      "contact_intents": [
+        {
+          "character": "pria-santai",
+          "grip_source": "layout_function",
+          "prop": "gelas-santai"
+        }
+      ],
+      "end_frame": 185,
+      "framing_anchor": "torso",
+      "framing_mode": "single",
+      "gag": {
+        "action": "mengangkat gelas dan meneguk minuman",
+        "after": "gelas di mulut lalu diturunkan lagi",
+        "before": "gelas di meja kecil samping bangku",
+        "prop_id": "gelas-santai",
+        "subject_id": "pria-santai",
+        "trigger_frame": 145,
+        "trigger_word": "bersantai"
+      },
+      "gag_touch": true,
+      "gaze_target": "gelas-santai",
+      "id": "b2",
+      "motion_reason": "pria bersantai di bangku mengangkat gelas minuman dari meja kecil dan meneguknya sambil memandang laut",
+      "start_frame": 95,
+      "subject_hold_frames": 25,
+      "subject_id": "pria-santai",
+      "subject_min_height_frac": 0.25
+    },
+    {
+      "id": "b3",
+      "start_frame": 185,
+      "end_frame": 245,
+      "subject_id": "perempuan-pagar",
+      "framing_mode": "single",
+      "framing_anchor": "torso",
+      "motion_reason": "perempuan di pagar dek meneguk minuman sambil memandang laut, kamera berpindah naik melewatinya ke balkon",
+      "gaze_target": "pagar-kanan",
+      "subject_min_height_frac": 0.3,
+      "subject_hold_frames": 25,
+      "gag_touch": false,
+      "gag": {
+        "action": "meneguk minuman di pagar dek",
+        "before": "gelas di tangan memandang laut",
+        "after": "gelas diturunkan dan tersenyum",
+        "prop_id": "gelas-santai",
+        "subject_id": "perempuan-pagar",
+        "trigger_frame": 210,
+        "trigger_word": "bangku"
+      }
+    },
+    {
+      "contact_intents": [
+        {
+          "character": "perempuan-balkon",
+          "grip_source": "layout_function",
+          "prop": "rel-balkon"
+        }
+      ],
+      "end_frame": 300,
+      "framing_anchor": "torso",
+      "framing_mode": "single",
+      "gag": {
+        "action": "melambai dari balkon",
+        "after": "tangan melambai tinggi dan tersenyum lebar",
+        "before": "tangan di rel balkon",
+        "prop_id": "rel-balkon",
+        "subject_id": "perempuan-balkon",
+        "trigger_frame": 250,
+        "trigger_word": "balkon"
+      },
+      "gag_touch": true,
+      "gaze_target": "pelayan",
+      "id": "b4",
+      "motion_reason": "perempuan di balkon atas melambai ke kamera sambil tangan lain bersandar di rel balkon, lalu kamera zoom out ke seluruh dek",
+      "start_frame": 245,
+      "subject_hold_frames": 25,
+      "subject_id": "perempuan-balkon",
+      "subject_min_height_frac": 0.28
+    }
+  ],
+  "camera": {
+    "continuous": true,
+    "fov_end": 46,
+    "fov_start": 50,
+    "never_stops": true,
+    "system": "wink"
+  },
+  "caption": {
+    "font": "Archivo Black",
+    "one_word": true,
+    "style": "alex",
+    "y": 0.704
+  },
+  "catatan": "contoh uji skill 10 detik tema kapal pesiar dari Watery; suara contoh music_sfx sintesis, VO baku belum diuji",
+  "characters": [
+    {
+      "id": "perempuan-makan",
+      "role": "hero",
+      "system": "wink"
+    },
+    {
+      "id": "pria-makan",
+      "role": "support",
+      "system": "wink"
+    },
+    {
+      "id": "pria-santai",
+      "role": "hero",
+      "system": "wink"
+    },
+    {
+      "id": "perempuan-baca",
+      "role": "support",
+      "system": "wink"
+    },
+    {
+      "id": "pelayan",
+      "role": "support",
+      "system": "wink"
+    },
+    {
+      "id": "anak-pagar",
+      "role": "support",
+      "system": "wink"
+    },
+    {
+      "id": "perempuan-pagar",
+      "role": "support",
+      "system": "wink"
+    },
+    {
+      "id": "perempuan-balkon",
+      "role": "hero",
+      "system": "wink"
+    },
+    {
+      "id": "pria-balkon",
+      "role": "support",
+      "system": "wink"
+    },
+    {
+      "id": "anak-balkon",
+      "role": "support",
+      "system": "wink"
+    }
+  ],
+  "contact_intents": [
+    {
+      "a": "perempuan-makan",
+      "b": "piring",
+      "beat_id": "b1",
+      "body_part": "hand_r",
+      "character": "perempuan-makan",
+      "end_frame": 55,
+      "grip_source": "layout_function",
+      "kind": "touch",
+      "max_penetration_m": 0.02,
+      "prop": "piring",
+      "reason": "tangan kanan memegang sendok menyentuh piring saat menyuap",
+      "start_frame": 20
+    },
+    {
+      "a": "pria-santai",
+      "b": "gelas-santai",
+      "beat_id": "b2",
+      "body_part": "hand_r",
+      "character": "pria-santai",
+      "end_frame": 185,
+      "grip_source": "layout_function",
+      "kind": "hold",
+      "max_penetration_m": 0.02,
+      "prop": "gelas-santai",
+      "reason": "tangan kanan menggenggam gelas dari meja kecil sampai meneguk dan meletakkan lagi",
+      "start_frame": 125
+    },
+    {
+      "a": "perempuan-balkon",
+      "b": "rel-balkon",
+      "beat_id": "b4",
+      "body_part": "hand_l",
+      "character": "perempuan-balkon",
+      "end_frame": 300,
+      "grip_source": "layout_function",
+      "kind": "touch",
+      "max_penetration_m": 0.02,
+      "prop": "rel-balkon",
+      "reason": "tangan kiri bersandar di rel balkon selama melambai",
+      "start_frame": 200
+    }
+  ],
+  "cuts": [],
+  "film_id": "kapal-pesiar-contoh",
+  "final": {
+    "height": 1280,
+    "width": 720
+  },
+  "fps": 30,
+  "kind": "test",
+  "licences": [
+    {
+      "asset": "musik dan ombak contoh",
+      "licence": "buatan sendiri sintesis",
+      "source": "dibuat Muse untuk contoh uji ini"
+    },
+    {
+      "asset": "Archivo Black",
+      "licence": "OFL",
+      "source": "perpustakaan skill"
+    },
+    {
+      "asset": "HDRI langit",
+      "licence": "CC0",
+      "source": "Poly Haven lewat kit Wink"
+    }
+  ],
+  "lighting": {
+    "glow_sources": [
+      "matahari",
+      "lampu-dek"
+    ],
+    "key_direction": "samping-depan atas",
+    "preset": "golden",
+    "system": "version6"
+  },
+  "preview": {
+    "height": 960,
+    "width": 540
+  },
+  "previous_manifest_sha256": null,
+  "proof_test": true,
+  "props": [
+    {
+      "id": "meja-makan",
+      "shape_kind": "cylinder",
+      "tier": "exact"
+    },
+    {
+      "id": "piring",
+      "shape_kind": "cylinder",
+      "tier": "exact"
+    },
+    {
+      "id": "gelas-santai",
+      "shape_kind": "cylinder",
+      "tier": "exact"
+    },
+    {
+      "approx_reason": "bangku santai miring diwakili kotak miring untuk cek kontak",
+      "error_bound_m": 0.15,
+      "id": "bangku-santai",
+      "shape_kind": "box",
+      "tier": "approx"
+    },
+    {
+      "approx_reason": "bangku santai miring diwakili kotak miring untuk cek kontak",
+      "error_bound_m": 0.15,
+      "id": "bangku-baca",
+      "shape_kind": "box",
+      "tier": "approx"
+    },
+    {
+      "approx_reason": "payung dek diwakili silinder tiang dan tudung",
+      "error_bound_m": 0.2,
+      "id": "payung",
+      "shape_kind": "cylinder",
+      "tier": "approx"
+    },
+    {
+      "id": "nampan",
+      "shape_kind": "cylinder",
+      "tier": "exact"
+    },
+    {
+      "approx_reason": "pagar dek panjang diwakili kotak rel atas",
+      "error_bound_m": 0.1,
+      "id": "pagar-kiri",
+      "shape_kind": "box",
+      "tier": "approx"
+    },
+    {
+      "approx_reason": "pagar dek panjang diwakili kotak rel atas",
+      "error_bound_m": 0.1,
+      "id": "pagar-kanan",
+      "shape_kind": "box",
+      "tier": "approx"
+    },
+    {
+      "id": "rel-balkon",
+      "shape_kind": "cylinder",
+      "tier": "exact"
+    },
+    {
+      "approx_reason": "corong lathe diwakili silinder",
+      "error_bound_m": 0.3,
+      "id": "corong",
+      "shape_kind": "cylinder",
+      "tier": "approx"
+    },
+    {
+      "id": "lampu-kiri",
+      "shape_kind": "cylinder",
+      "tier": "exact"
+    },
+    {
+      "id": "lampu-kanan",
+      "shape_kind": "cylinder",
+      "tier": "exact"
+    },
+    {
+      "approx_reason": "kolam kecil dek diwakili kotak air",
+      "error_bound_m": 0.2,
+      "id": "kolam",
+      "shape_kind": "box",
+      "tier": "approx"
+    }
+  ],
+  "readability": {
+    "expression_change_px_min": 6,
+    "figure_height_frac_min": 0.25,
+    "frame_height": 960,
+    "frame_width": 540,
+    "head_diameter_px_min": 90
+  },
+  "render_budget_hours": 2.0,
+  "round": 1,
+  "schema": "rcm2-plan/1",
+  "shots": [
+    {
+      "end_frame": 300,
+      "id": "s1",
+      "start_frame": 0
+    }
+  ],
+  "sound": {
+    "camera_whoosh": false,
+    "exception": "contoh uji skill; suara contoh music_sfx sintesis dinyatakan, VO baku belum diuji sesuai keputusan Watery",
+    "mode": "music_sfx",
+    "sfx_events": [
+      {
+        "frame": 60,
+        "name": "denting sendok piring"
+      },
+      {
+        "frame": 150,
+        "name": "bunyi gelas diangkat"
+      },
+      {
+        "frame": 240,
+        "name": "burung camar jauh"
+      }
+    ]
+  },
+  "total_frames": 300,
+  "world": {
+    "depth_m": 16,
+    "foreground_props": 4,
+    "geography": "dek terbuka di tengah dengan meja makan kiri depan dan bangku santai kanan, pagar dek kedua sisi menghadap laut, bangunan kabin balkon dua tingkat di belakang dek, corong menjulang di belakang balkon, laut dan horizon mengelilingi kapal",
+    "hero_kind": "parametric_skin",
+    "layers": 5,
+    "place_type": "outdoor",
+    "system": "wink"
+  },
+  "locked": true,
+  "plan_sha256": "04d35a7ef1acf4ffe7b55ed7b677826a36fcb39a96ec54ccd8259754170179a0"
+}

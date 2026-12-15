@@ -1,0 +1,469 @@
+{
+  "schema": "rcm2-manifest/2",
+  "film_id": "kapal-pesiar-contoh",
+  "kind": "test",
+  "round": 1,
+  "previous_manifest_sha256": null,
+  "fps": 30,
+  "total_frames": 300,
+  "width": 540,
+  "height": 960,
+  "preview": {
+    "height": 960,
+    "width": 540
+  },
+  "final": {
+    "height": 1280,
+    "width": 720
+  },
+  "scene": {
+    "path": "KapalPesiar.tsx",
+    "sha256": "32829b6ef7b81ed67bf8f5f5cb8c61bbf9d59d5bc6e1097f8838fac60cf8524a"
+  },
+  "characters": [
+    {
+      "id": "perempuan-makan",
+      "role": "hero",
+      "system": "wink"
+    },
+    {
+      "id": "pria-makan",
+      "role": "support",
+      "system": "wink"
+    },
+    {
+      "id": "pria-santai",
+      "role": "hero",
+      "system": "wink"
+    },
+    {
+      "id": "perempuan-baca",
+      "role": "support",
+      "system": "wink"
+    },
+    {
+      "id": "pelayan",
+      "role": "support",
+      "system": "wink"
+    },
+    {
+      "id": "anak-pagar",
+      "role": "support",
+      "system": "wink"
+    },
+    {
+      "id": "perempuan-pagar",
+      "role": "support",
+      "system": "wink"
+    },
+    {
+      "id": "perempuan-balkon",
+      "role": "hero",
+      "system": "wink"
+    },
+    {
+      "id": "pria-balkon",
+      "role": "support",
+      "system": "wink"
+    },
+    {
+      "id": "anak-balkon",
+      "role": "support",
+      "system": "wink"
+    }
+  ],
+  "world": {
+    "depth_m": 16,
+    "foreground_props": 4,
+    "geography": "dek terbuka di tengah dengan meja makan kiri depan dan bangku santai kanan, pagar dek kedua sisi menghadap laut, bangunan kabin balkon dua tingkat di belakang dek, corong menjulang di belakang balkon, laut dan horizon mengelilingi kapal",
+    "hero_kind": "parametric_skin",
+    "layers": 5,
+    "place_type": "outdoor",
+    "system": "wink"
+  },
+  "lighting": {
+    "glow_sources": [
+      "matahari",
+      "lampu-dek"
+    ],
+    "key_direction": "samping-depan atas",
+    "preset": "golden",
+    "system": "version6"
+  },
+  "camera": {
+    "continuous": true,
+    "fov_end": 46,
+    "fov_start": 50,
+    "never_stops": true,
+    "system": "wink"
+  },
+  "caption": {
+    "font": "Archivo Black",
+    "one_word": true,
+    "style": "alex",
+    "y": 0.704
+  },
+  "props": [
+    {
+      "id": "meja-makan",
+      "shape_kind": "cylinder"
+    },
+    {
+      "id": "piring",
+      "shape_kind": "cylinder"
+    },
+    {
+      "id": "gelas-santai",
+      "shape_kind": "cylinder"
+    },
+    {
+      "id": "bangku-santai",
+      "shape_kind": "box"
+    },
+    {
+      "id": "bangku-baca",
+      "shape_kind": "box"
+    },
+    {
+      "id": "payung",
+      "shape_kind": "cylinder"
+    },
+    {
+      "id": "nampan",
+      "shape_kind": "cylinder"
+    },
+    {
+      "id": "pagar-kiri",
+      "shape_kind": "box"
+    },
+    {
+      "id": "pagar-kanan",
+      "shape_kind": "box"
+    },
+    {
+      "id": "rel-balkon",
+      "shape_kind": "cylinder"
+    },
+    {
+      "id": "corong",
+      "shape_kind": "cylinder"
+    },
+    {
+      "id": "lampu-kiri",
+      "shape_kind": "cylinder"
+    },
+    {
+      "id": "lampu-kanan",
+      "shape_kind": "cylinder"
+    },
+    {
+      "id": "kolam",
+      "shape_kind": "box"
+    }
+  ],
+  "proof_test": true,
+  "readability": {
+    "expression_change_px_min": 6,
+    "figure_height_frac_min": 0.25,
+    "frame_height": 960,
+    "frame_width": 540,
+    "head_diameter_px_min": 90
+  },
+  "build_evidence": {
+    "contact_source": "layout_function",
+    "deviations": [],
+    "kit_functions": [
+      "buildCharacter",
+      "faceChange",
+      "stance",
+      "applySiteLight",
+      "paintedWood"
+    ],
+    "prop_inventory": [
+      "meja-makan",
+      "piring",
+      "gelas-santai",
+      "bangku-santai",
+      "bangku-baca",
+      "payung",
+      "nampan",
+      "pagar-kiri",
+      "pagar-kanan",
+      "rel-balkon",
+      "corong",
+      "lampu-kiri",
+      "lampu-kanan",
+      "kolam"
+    ],
+    "source_files": [
+      "layout.ts",
+      "cast.ts",
+      "acting.ts",
+      "checks.ts",
+      "world.ts",
+      "lights.ts",
+      "KapalPesiar.tsx",
+      "props.ts",
+      "ship.ts"
+    ],
+    "workflow": {
+      "checks_pass": true,
+      "hero": "workflow/hero.md",
+      "layout": "workflow/layout.md",
+      "lights": "workflow/lights.md",
+      "production_sheet": "workflow/production-sheet.md",
+      "set_sheet": "workflow/set-sheet.md",
+      "still_approved": {
+        "by": "Muse operator preview (penilaian akhir Watery)",
+        "character_angles": [
+          "depan meja makan",
+          "samping bangku santai",
+          "depan balkon"
+        ],
+        "file": "still/contact-sheet.jpg"
+      },
+      "world": "workflow/world.md",
+      "completed": [
+        "production_sheet",
+        "set_sheet",
+        "layout",
+        "hero",
+        "lights",
+        "world",
+        "checks_pass",
+        "still_approved"
+      ]
+    }
+  },
+  "contact_source": "layout_function",
+  "prop_inventory": [
+    "meja-makan",
+    "piring",
+    "gelas-santai",
+    "bangku-santai",
+    "bangku-baca",
+    "payung",
+    "nampan",
+    "pagar-kiri",
+    "pagar-kanan",
+    "rel-balkon",
+    "corong",
+    "lampu-kiri",
+    "lampu-kanan",
+    "kolam"
+  ],
+  "contact_intents": [
+    {
+      "beat_id": "b1",
+      "character": "perempuan-makan",
+      "prop": "piring",
+      "grip_source": "layout_function"
+    },
+    {
+      "beat_id": "b2",
+      "character": "pria-santai",
+      "prop": "gelas-santai",
+      "grip_source": "layout_function"
+    },
+    {
+      "beat_id": "b4",
+      "character": "perempuan-balkon",
+      "prop": "rel-balkon",
+      "grip_source": "layout_function"
+    }
+  ],
+  "beats": [
+    {
+      "id": "b1",
+      "start_frame": 0,
+      "end_frame": 95,
+      "subject_id": "perempuan-makan",
+      "framing_mode": "single",
+      "framing_anchor": "torso",
+      "motion_reason": "perempuan menyuap makanan dari piring ke mulut lalu tersenyum ke pasangannya, pasangan mengangkat gelas menjawabnya",
+      "gaze_target": "piring",
+      "subject_min_height_frac": 0.3,
+      "subject_hold_frames": 25,
+      "gag_touch": true,
+      "contact_intents": [
+        {
+          "character": "perempuan-makan",
+          "prop": "piring",
+          "grip_source": "layout_function"
+        }
+      ],
+      "gag": {
+        "action": "menyuap makanan dari piring",
+        "after": "suapan masuk mulut dan ia tersenyum",
+        "before": "sendok di atas piring",
+        "prop_id": "piring",
+        "subject_id": "perempuan-makan",
+        "trigger_frame": 45,
+        "trigger_word": "makan"
+      }
+    },
+    {
+      "id": "b2",
+      "start_frame": 95,
+      "end_frame": 185,
+      "subject_id": "pria-santai",
+      "framing_mode": "single",
+      "framing_anchor": "torso",
+      "motion_reason": "pria bersantai di bangku mengangkat gelas minuman dari meja kecil dan meneguknya sambil memandang laut",
+      "gaze_target": "gelas-santai",
+      "subject_min_height_frac": 0.25,
+      "subject_hold_frames": 25,
+      "gag_touch": true,
+      "contact_intents": [
+        {
+          "character": "pria-santai",
+          "prop": "gelas-santai",
+          "grip_source": "layout_function"
+        }
+      ],
+      "gag": {
+        "action": "mengangkat gelas dan meneguk minuman",
+        "after": "gelas di mulut lalu diturunkan lagi",
+        "before": "gelas di meja kecil samping bangku",
+        "prop_id": "gelas-santai",
+        "subject_id": "pria-santai",
+        "trigger_frame": 145,
+        "trigger_word": "bersantai"
+      }
+    },
+    {
+      "id": "b3",
+      "start_frame": 185,
+      "end_frame": 245,
+      "subject_id": "perempuan-pagar",
+      "framing_mode": "single",
+      "framing_anchor": "torso",
+      "motion_reason": "perempuan di pagar dek meneguk minuman sambil memandang laut, kamera berpindah naik melewatinya ke balkon",
+      "gaze_target": "pagar-kanan",
+      "subject_min_height_frac": 0.3,
+      "subject_hold_frames": 25,
+      "gag_touch": false,
+      "contact_intents": [],
+      "gag": {
+        "action": "meneguk minuman di pagar dek",
+        "before": "gelas di tangan memandang laut",
+        "after": "gelas diturunkan dan tersenyum",
+        "prop_id": "gelas-santai",
+        "subject_id": "perempuan-pagar",
+        "trigger_frame": 210,
+        "trigger_word": "bangku"
+      }
+    },
+    {
+      "id": "b4",
+      "start_frame": 245,
+      "end_frame": 300,
+      "subject_id": "perempuan-balkon",
+      "framing_mode": "single",
+      "framing_anchor": "torso",
+      "motion_reason": "perempuan di balkon atas melambai ke kamera sambil tangan lain bersandar di rel balkon, lalu kamera zoom out ke seluruh dek",
+      "gaze_target": "pelayan",
+      "subject_min_height_frac": 0.28,
+      "subject_hold_frames": 25,
+      "gag_touch": true,
+      "contact_intents": [
+        {
+          "character": "perempuan-balkon",
+          "prop": "rel-balkon",
+          "grip_source": "layout_function"
+        }
+      ],
+      "gag": {
+        "action": "melambai dari balkon",
+        "after": "tangan melambai tinggi dan tersenyum lebar",
+        "before": "tangan di rel balkon",
+        "prop_id": "rel-balkon",
+        "subject_id": "perempuan-balkon",
+        "trigger_frame": 250,
+        "trigger_word": "balkon"
+      }
+    }
+  ],
+  "shots": [
+    {
+      "end_frame": 300,
+      "id": "s1",
+      "start_frame": 0
+    }
+  ],
+  "planned_cuts": [],
+  "sound": {
+    "camera_whoosh": false,
+    "mode": "music_sfx",
+    "sfx_events": [
+      {
+        "frame": 60,
+        "name": "denting sendok piring"
+      },
+      {
+        "frame": 150,
+        "name": "bunyi gelas diangkat"
+      },
+      {
+        "frame": 240,
+        "name": "burung camar jauh"
+      }
+    ]
+  },
+  "contact_exceptions": [
+    {
+      "a": "perempuan-makan",
+      "b": "piring",
+      "start_frame": 20,
+      "end_frame": 55,
+      "max_penetration_m": 0.02,
+      "reason": "tangan kanan memegang sendok menyentuh piring saat menyuap",
+      "kind": "touch",
+      "body_part": "hand_r",
+      "beat_id": "b1"
+    },
+    {
+      "a": "pria-santai",
+      "b": "gelas-santai",
+      "start_frame": 125,
+      "end_frame": 185,
+      "max_penetration_m": 0.02,
+      "reason": "tangan kanan menggenggam gelas dari meja kecil sampai meneguk dan meletakkan lagi",
+      "kind": "hand_hold",
+      "body_part": "hand_r",
+      "beat_id": "b2"
+    },
+    {
+      "a": "perempuan-balkon",
+      "b": "rel-balkon",
+      "start_frame": 200,
+      "end_frame": 300,
+      "max_penetration_m": 0.02,
+      "reason": "tangan kiri bersandar di rel balkon selama melambai",
+      "kind": "touch",
+      "body_part": "hand_l",
+      "beat_id": "b4"
+    }
+  ],
+  "licences": [
+    {
+      "asset": "musik dan ombak contoh",
+      "licence": "buatan sendiri sintesis",
+      "source": "dibuat Muse untuk contoh uji ini"
+    },
+    {
+      "asset": "Archivo Black",
+      "licence": "OFL",
+      "source": "perpustakaan skill"
+    },
+    {
+      "asset": "HDRI langit",
+      "licence": "CC0",
+      "source": "Poly Haven lewat kit Wink"
+    }
+  ],
+  "render_budget_hours": 2.0,
+  "plan_sha256": "04d35a7ef1acf4ffe7b55ed7b677826a36fcb39a96ec54ccd8259754170179a0",
+  "build_sha256": "bfd1900dc11e297379cb35ed2701ea96d8ce345be39ac3ffd82221c894a6af22",
+  "manifest_sha256": "a7e5396b6a07685ebdd7bbbd4ddbc15dc81dfdefdad1f464bf4df42faa91276b"
+}

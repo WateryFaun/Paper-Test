@@ -1,0 +1,192 @@
+{
+ "schema": "rcm2-build/1",
+ "film_id": "kapal-pesiar-contoh",
+ "scene": {
+  "path": "KapalPesiar.tsx",
+  "sha256": "32829b6ef7b81ed67bf8f5f5cb8c61bbf9d59d5bc6e1097f8838fac60cf8524a"
+ },
+ "characters": [
+  {
+   "id": "perempuan-makan",
+   "role": "hero"
+  },
+  {
+   "id": "pria-makan",
+   "role": "support"
+  },
+  {
+   "id": "pria-santai",
+   "role": "hero"
+  },
+  {
+   "id": "perempuan-baca",
+   "role": "support"
+  },
+  {
+   "id": "pelayan",
+   "role": "support"
+  },
+  {
+   "id": "anak-pagar",
+   "role": "support"
+  },
+  {
+   "id": "perempuan-pagar",
+   "role": "support"
+  },
+  {
+   "id": "perempuan-balkon",
+   "role": "hero"
+  },
+  {
+   "id": "pria-balkon",
+   "role": "support"
+  },
+  {
+   "id": "anak-balkon",
+   "role": "support"
+  }
+ ],
+ "props": [
+  {
+   "id": "meja-makan",
+   "shape_kind": "cylinder",
+   "tier": "exact"
+  },
+  {
+   "id": "piring",
+   "shape_kind": "cylinder",
+   "tier": "exact"
+  },
+  {
+   "id": "gelas-santai",
+   "shape_kind": "cylinder",
+   "tier": "exact"
+  },
+  {
+   "approx_reason": "bangku santai miring diwakili kotak miring untuk cek kontak",
+   "error_bound_m": 0.15,
+   "id": "bangku-santai",
+   "shape_kind": "box",
+   "tier": "approx"
+  },
+  {
+   "approx_reason": "bangku santai miring diwakili kotak miring untuk cek kontak",
+   "error_bound_m": 0.15,
+   "id": "bangku-baca",
+   "shape_kind": "box",
+   "tier": "approx"
+  },
+  {
+   "approx_reason": "payung dek diwakili silinder tiang dan tudung",
+   "error_bound_m": 0.2,
+   "id": "payung",
+   "shape_kind": "cylinder",
+   "tier": "approx"
+  },
+  {
+   "id": "nampan",
+   "shape_kind": "cylinder",
+   "tier": "exact"
+  },
+  {
+   "approx_reason": "pagar dek panjang diwakili kotak rel atas",
+   "error_bound_m": 0.1,
+   "id": "pagar-kiri",
+   "shape_kind": "box",
+   "tier": "approx"
+  },
+  {
+   "approx_reason": "pagar dek panjang diwakili kotak rel atas",
+   "error_bound_m": 0.1,
+   "id": "pagar-kanan",
+   "shape_kind": "box",
+   "tier": "approx"
+  },
+  {
+   "id": "rel-balkon",
+   "shape_kind": "cylinder",
+   "tier": "exact"
+  },
+  {
+   "approx_reason": "corong lathe diwakili silinder",
+   "error_bound_m": 0.3,
+   "id": "corong",
+   "shape_kind": "cylinder",
+   "tier": "approx"
+  },
+  {
+   "id": "lampu-kiri",
+   "shape_kind": "cylinder",
+   "tier": "exact"
+  },
+  {
+   "id": "lampu-kanan",
+   "shape_kind": "cylinder",
+   "tier": "exact"
+  },
+  {
+   "approx_reason": "kolam kecil dek diwakili kotak air",
+   "error_bound_m": 0.2,
+   "id": "kolam",
+   "shape_kind": "box",
+   "tier": "approx"
+  }
+ ],
+ "build_evidence": {
+  "source_files": [
+   "layout.ts",
+   "cast.ts",
+   "acting.ts",
+   "checks.ts",
+   "world.ts",
+   "lights.ts",
+   "KapalPesiar.tsx",
+   "props.ts",
+   "ship.ts"
+  ],
+  "kit_functions": [
+   "buildCharacter",
+   "faceChange",
+   "stance",
+   "applySiteLight",
+   "paintedWood"
+  ],
+  "deviations": [],
+  "workflow": {
+   "production_sheet": "workflow/production-sheet.md",
+   "set_sheet": "workflow/set-sheet.md",
+   "layout": "workflow/layout.md",
+   "hero": "workflow/hero.md",
+   "lights": "workflow/lights.md",
+   "world": "workflow/world.md",
+   "checks_pass": true,
+   "still_approved": {
+    "by": "Muse operator preview (penilaian akhir Watery)",
+    "file": "still/contact-sheet.jpg",
+    "character_angles": [
+     "depan meja makan",
+     "samping bangku santai",
+     "depan balkon"
+    ]
+   }
+  },
+  "contact_source": "layout_function",
+  "prop_inventory": [
+   "meja-makan",
+   "piring",
+   "gelas-santai",
+   "bangku-santai",
+   "bangku-baca",
+   "payung",
+   "nampan",
+   "pagar-kiri",
+   "pagar-kanan",
+   "rel-balkon",
+   "corong",
+   "lampu-kiri",
+   "lampu-kanan",
+   "kolam"
+  ]
+ }
+}
