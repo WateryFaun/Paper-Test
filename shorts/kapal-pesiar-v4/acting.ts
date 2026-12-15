@@ -70,15 +70,16 @@ export function eaterWPose(f: number): Pose3 {
   handR[0] -= 0.22 * Math.sin(spoon * Math.PI); // busur keluar ke kamera, lengan tidak tertutup badan
   const restHand = mix3(handR, local(hips0, turn, 0.62, 0.34, 0.55), ramp(f, 78, 92)); // sesudah makan tangan ke pangkuan sisi luar, jauh dari piring
   handR[0] = restHand[0]; handR[1] = restHand[1]; handR[2] = restHand[2];
-  const handL = local(hips0, turn, -0.35, 0.52, 0.85); // tangan lain di pangkuan depan, jauh dari piring
   const smile = ramp(f, 46, 60);
+  const handL = mix3(local(hips0, turn, -0.35, 0.52, 0.85),
+    local(hips0, turn, -0.72, 1.05 + 0.12 * Math.sin(f / 5), 0.7), smile * (1 - spoon)); // tangan bebas terangkat gestur senang sesudah suapan
   let face = faceChange(
-    { eyes: "O", mouth: "o", mouthOpen: 0.25 + 0.55 * spoon, brows: { ang: 0.12, height: 0.05 }, eyesY: 0.14 - 0.1 * spoon },
-    { eyes: "arc", mouth: "laugh", mouthOpen: 0.8, brows: { ang: 0.2, height: 0.09 }, eyesY: 0.0 }, smile * (1 - spoon));
+    { eyes: "O", mouth: "o", mouthOpen: 0.3 + 0.7 * spoon, mouthScale: 1 + 0.35 * spoon, brows: { ang: 0.18, height: 0.1 }, eyesY: 0.24 - 0.18 * spoon },
+    { eyes: "arc", mouth: "laugh", mouthOpen: 1, mouthScale: 1.45, brows: { ang: 0.3, height: 0.16 }, eyesY: -0.02 }, smile * (1 - spoon));
   face = { ...face, blink: blinkAt(f, [16, 120, 224]) };
   const p = seated(EATER_W_AT, SEAT_Y, turn, { handR, handL, face,
     elbowR: dl(turn, 1.4, -2.4, 1.4), elbowL: dl(turn, -1.0, -2.6, -0.2),
-    head: { turn: mix(0.34, -0.42, smile), tilt: 0.1 * spoon + 0.05 * Math.sin(f / 19), dy: 0.02 * Math.sin(f / 13) } });
+    head: { turn: mix(0.5, -0.55, smile), tilt: 0.14 * spoon, dy: 0.035 * Math.sin(f / 4.5) * spoon + 0.02 * Math.sin(f / 13) } }); // gaze: turun ke piring -> tegas ke pasangan; kunyah bob
   p.hips = add(p.hips, sway(f, 0.4)); return p;
 }
 export function eaterMPose(f: number): Pose3 {
@@ -88,15 +89,15 @@ export function eaterMPose(f: number): Pose3 {
   const up: V3 = [m2D(3.62), m2D(1.2), m2D(2.08)]; // cangkir terangkat ke pasangan, dalam jangkauan lengan
   const handR = mix3(rest, up, toast);
   handR[2] += 0.16 * Math.sin(toast * Math.PI);
-  const handL = local(hips0, turn, -0.64, 0.52, 0.7);
+  const handL = local(hips0, turn, -0.64, 0.52 + 0.16 * Math.max(0, Math.sin(f / 6)) * toast, 0.7); // tangan bebas ikut merayakan toast
   const nod = Math.max(0, Math.sin(f / 15)) ** 2 * (1 - toast);
   let face = faceChange(
-    { eyes: "O", mouth: "smile", mouthScale: 1 + 0.25 * nod, brows: { ang: 0.1, height: 0.04 }, eyesY: 0.05 },
-    { eyes: "arc", mouth: "laugh", mouthOpen: 0.85, brows: { ang: 0.2, height: 0.09 }, eyesY: 0.0 }, toast);
+    { eyes: "O", mouth: "smile", mouthScale: 1.1 + 0.3 * nod, brows: { ang: 0.14, height: 0.07 }, eyesY: 0.05 },
+    { eyes: "arc", mouth: "laugh", mouthOpen: 1, mouthScale: 1.5, brows: { ang: 0.32, height: 0.17 }, eyesY: -0.02 }, toast);
   face = { ...face, blink: blinkAt(f, [44, 158, 262]) };
   const p = seated(EATER_M_AT, SEAT_Y, turn, { handR, handL, face,
     elbowR: dl(turn, 2.4, -1.1, 0.5), elbowL: dl(turn, -0.6, -2.2, -1.2),
-    head: { turn: mix(-0.46, -0.15, toast), tilt: 0.08 * nod, dy: 0.03 * nod } });
+    head: { turn: mix(-0.6, -0.35, toast), tilt: 0.1 * nod + 0.08 * toast, dy: 0.045 * nod } }); // gaze tegas ke pasangan
   p.hips = add(p.hips, sway(f, 1.7)); return p;
 }
 
@@ -110,13 +111,15 @@ export function loungerMPose(f: number): Pose3 {
   const mouth: V3 = [hips0[0] - 0.04, hips0[1] + 1.1, hips0[2] + 0.28]; // depan mulut, bukan pipi
   const handR = mix3(mix3(restR, glass, reach), mouth, lift);
   handR[1] += 0.2 * Math.sin(lift * Math.PI); handR[2] += 0.18 * Math.sin(lift * Math.PI);
-  const handL = local(hips0, 0.1, -0.7, 0.4, 0.3); // tangan di sandaran tangan bangku
-  let face: Face = f >= 196 ? { eyes: "arc", mouth: "laugh", mouthOpen: 0.7, brows: { ang: 0.18, height: 0.08 }, eyesY: 0.0 } : faceChange(
-    { eyes: "O", mouth: "smile", brows: { ang: 0.08, height: 0.03 }, eyesY: 0.06 },
-    { eyes: "arc", mouth: "o", mouthOpen: 0.65, brows: { ang: 0.16, height: 0.07 }, eyesY: 0.1 }, lift);
+  const cheer = ramp(f, 196, 208) * (1 - ramp(f, 228, 244));
+  const handL = mix3(local(hips0, 0.1, -0.7, 0.4, 0.3),
+    local(hips0, 0.1, -0.76, 1.08 + 0.08 * Math.sin(f / 5), 0.42), cheer); // sesudah meneguk: tangan bebas terangkat ke pelayan
+  let face: Face = f >= 196 ? { eyes: "arc", mouth: "laugh", mouthOpen: 1, mouthScale: 1.45, brows: { ang: 0.3, height: 0.15 }, eyesY: -0.02 } : faceChange(
+    { eyes: "O", mouth: "smile", mouthScale: 1.15, brows: { ang: 0.12, height: 0.06 }, eyesY: 0.14 },
+    { eyes: "arc", mouth: "o", mouthOpen: 0.9, mouthScale: 1.3, brows: { ang: 0.24, height: 0.12 }, eyesY: 0.02 }, lift);
   face = { ...face, blink: blinkAt(f, [70, 206, 284]) };
   const p = reclined(LOUNGE_A.at, LOUNGE_A.seatY, { handR, handL, face,
-    head: { turn: mix(-0.38, 0.05, lift), tilt: -0.12 * lift + 0.05 * Math.sin(f / 25), dy: 0.02 * Math.sin(f / 18) } });
+    head: { turn: mix(-0.5, 0.1, lift), tilt: -0.18 * lift, dy: 0.03 * Math.sin(f / 18) } }); // gaze ke gelas lalu mendongak meneguk
   p.elbowPoleR = dl(0, 2.8, -1.0, 0.8); p.elbowPoleL = dl(0, -2.8, -0.8, 0.5);
   p.hips = add(p.hips, sway(f, 2.9)); return p;
 }
@@ -124,15 +127,15 @@ export function readerWPose(f: number): Pose3 {
   const book = D3(bookAt());
   const cyc = ((f + 30) % 78) / 78;                 // balik halaman tiap ~2,6 dtk
   const page = ramp(cyc, 0.55, 0.8) * (1 - ramp(cyc, 0.88, 1));
-  const handR: V3 = [book[0] - 0.5, book[1] - 0.18, book[2] + 0.18];  // memegang sudut bawah luar buku
+  const handR: V3 = [book[0] - 0.5, book[1] - 0.18, book[2] + 0.18];  // memegang sudut bawah LUAR buku (kontak approx bersih)
   const handL = mix3([book[0] + 0.5, book[1] - 0.18, book[2] + 0.18],
     [book[0] - 0.02, book[1] + 0.52, book[2] + 0.42], page);            // tangan membalik halaman lewat atas-depan buku
   handL[1] += 0.22 * Math.sin(page * Math.PI); handL[2] += 0.15 * Math.sin(page * Math.PI);
-  let face: Face = page > 0.45 ? { eyes: "arc", mouth: "laugh", mouthOpen: 0.55, brows: { ang: 0.16, height: 0.07 }, eyesY: 0.05 } : { eyes: "moon", lid: 0.38, mouth: "smile", mouthScale: 0.9 + 0.35 * page,
-    brows: { ang: 0.08 + 0.1 * page, height: 0.03 + 0.05 * page }, eyesY: 0.16 };
+  let face: Face = page > 0.45 ? { eyes: "arc", mouth: "laugh", mouthOpen: 0.95, mouthScale: 1.4, brows: { ang: 0.3, height: 0.16 }, eyesY: 0.02 } : { eyes: "moon", lid: 0.42, mouth: "smile", mouthScale: 1.05 + 0.4 * page,
+    brows: { ang: 0.12 + 0.16 * page, height: 0.06 + 0.09 * page }, eyesY: 0.28 }; // gaze turun tegas ke halaman
   face = { ...face, blink: blinkAt(f, [58, 172, 276]) };
   const p = reclined(LOUNGE_B.at, LOUNGE_B.seatY, { handR, handL, face, lean: [0, -0.36],
-    head: { turn: 0.16 * Math.sin(f / 31) - 0.1 * page, tilt: 0.14 + 0.04 * Math.sin(f / 23 + 1), dy: 0.018 * Math.sin(f / 16 + 3) } });
+    head: { turn: 0.22 * Math.sin(f / 31) - 0.12 * page, tilt: 0.16, dy: 0.02 * Math.sin(f / 16 + 3) } }); // kepala mengikuti baris bacaan kiri-kanan
   p.elbowPoleR = dl(0, 3.2, -0.6, -0.8); p.elbowPoleL = dl(0, -3.4, -0.8, -0.6);
   p.hips = add(p.hips, sway(f, 4.1)); return p;
 }
@@ -147,13 +150,15 @@ export const WAITER_WALK: StepPlan = { f0: 68, origin: WFROM, heading: WHEADING,
 export function waiterPose(f: number): Pose3 {
   const w = stepWalk(WAITER_WALK, f), turn = WHEADING + 0.55; // badan miring ke kamera, jalan ke -x
   const handL = local(w.hips, turn, -0.7, 1.05, 0.78); // nampan kecil setinggi pinggang di sisi badan, wajah bebas
-  const handR = local(w.hips, turn, 0.56, 0.34, 0.12 - 0.22 * w.forwardR);
-  let face: Face = f >= 118 && f < 152 ? { eyes: "arc", mouth: "laugh", mouthOpen: 0.8, brows: { ang: 0.18, height: 0.08 }, eyesY: 0.0 } : { eyes: "O", mouth: "smile", mouthOpen: 0.15 + 0.3 * Math.abs(Math.sin(f / 19)), mouthScale: 0.95 + 0.2 * Math.abs(Math.sin(f / 19)), brows: { ang: 0.1, height: 0.04 }, eyesY: 0.02 }; // menyapa tamu bangku
+  const greet = ramp(f, 112, 124) * (1 - ramp(f, 146, 158));
+  const handR = mix3(local(w.hips, turn, 0.56, 0.34, 0.12 - 0.3 * w.forwardR),
+    local(w.hips, turn, 0.68 + 0.1 * Math.sin(f / 4), 1.74, 0.18), greet); // tangan bebas melambai menyapa tamu bangku
+  let face: Face = f >= 112 && f < 158 ? { eyes: "arc", mouth: "laugh", mouthOpen: 1, mouthScale: 1.45, brows: { ang: 0.3, height: 0.15 }, eyesY: -0.02 } : { eyes: "O", mouth: "smile", mouthOpen: 0.2 + 0.4 * Math.abs(Math.sin(f / 19)), mouthScale: 1.1 + 0.25 * Math.abs(Math.sin(f / 19)), brows: { ang: 0.14, height: 0.07 }, eyesY: 0.02 };
   face = { ...face, blink: blinkAt(f, [92, 232]) };
   return { hips: w.hips, turn, lean: [0, 0.04 * w.env], footR: w.footR, footL: w.footL, handR, handL,
-    elbowPoleR: dl(turn, 1.2, -0.4, -0.5), elbowPoleL: dl(turn, -1.2, -0.7, -0.3),
+    elbowPoleR: dl(turn, 2.2, 0.8, -0.6), elbowPoleL: dl(turn, -1.2, -0.7, -0.3),
     kneePoleR: dl(turn, 0.2, 0, 1), kneePoleL: dl(turn, -0.2, 0, 1),
-    head: { turn: 0.35, tilt: 0.04 * Math.sin(f / 14), dy: 0.015 * Math.sin(f / 11) }, face };
+    head: { turn: mix(0.15, 0.55, greet), tilt: 0.06 * greet, dy: 0.02 * Math.sin(f / 11) }, face }; // gaze tegas ke bangku tujuan
 }
 export function kidPose(f: number): Pose3 {
   const at = hipsStand(KID_AT), turn = -1.05; // menghadap laut kiri + sedikit ke kamera
@@ -212,15 +217,15 @@ export function balcWPose(f: number): Pose3 {
   const wave = ramp(f, BEATS.waveStart, BEATS.waveStart + 16);
   const handL = D3(balconyRailGrip()); handL[1] += m2D(HAND_R) + 0.02; // tangan kiri di atas rel kaca
   const restR = local(at, turn, 0.62, 0.66, 0.5);
-  const waveR = local(at, turn, 0.72 + 0.07 * Math.sin(f / 3.6), 1.73 + 0.03 * Math.cos(f / 3.6), 0.3);
-  const handR = mix3(restR, waveR, wave); // di atas kepala sisi laut, siluet lawan laut/langit
+  const waveR = local(at, turn, 0.74 + 0.16 * Math.sin(f / 3.4), 1.78 + 0.06 * Math.cos(f / 3.4), 0.32);
+  const handR = mix3(restR, waveR, wave); // lambaian besar di atas kepala sisi laut, siluet lawan laut/langit
   let face = faceChange(
-    { eyes: "O", mouth: "smile", brows: { ang: 0.12, height: 0.05 }, eyesY: 0.04 },
-    { eyes: "arc", mouth: "laugh", mouthOpen: 0.9, brows: { ang: 0.22, height: 0.1 }, eyesY: 0.02 }, wave);
+    { eyes: "O", mouth: "smile", mouthScale: 1.15, brows: { ang: 0.16, height: 0.08 }, eyesY: 0.08 },
+    { eyes: "arc", mouth: "laugh", mouthOpen: 1, mouthScale: 1.55, brows: { ang: 0.34, height: 0.18 }, eyesY: 0.06 }, wave);
   face = { ...face, blink: blinkAt(f, [40, 160, 288]) };
   const p = stance({ at, turn, weight: 1, handR, handL, face,
     elbowR: dl(turn, 2.2, 1.2, 0.2), elbowL: dl(turn, -2.4, -0.6, 0.3),
-    head: { turn: 0.18 * Math.sin(f / 21), tilt: 0.12 * Math.sin(f / 6) * wave, dy: 0.04 * Math.abs(Math.sin(f / 7)) * wave } });
+    head: { turn: 0.38 * wave, tilt: 0.16 * Math.sin(f / 6) * wave, dy: 0.055 * Math.abs(Math.sin(f / 7)) * wave } }); // gaze turun tegas ke pelayan/dek di bawah, badan ikut melambai
   p.hips = add(p.hips, sway(f, 6.2)); return p;
 }
 export function balcMPose(f: number): Pose3 {
@@ -233,7 +238,7 @@ export function balcMPose(f: number): Pose3 {
     brows: { ang: 0.06, height: 0.02 }, eyesY: 0.03 };
   face = { ...face, blink: blinkAt(f, [84, 220]) };
   const p = stance({ at, turn, weight: -1, lean: [0, 0.1], handR, handL, face,
-    head: { turn: 0.3 * Math.sin(f / 41), tilt: 0.05 * Math.sin(f / 29), dy: 0.016 * Math.sin(f / 17 + 2) } });
+    head: { turn: -0.45, tilt: 0.04, dy: 0.016 * Math.sin(f / 17 + 2) } }); // gaze tetap ke horizon laut
   p.hips = add(p.hips, sway(f, 7.4)); return p;
 }
 export function balcKidPose(f: number): Pose3 {
@@ -256,7 +261,7 @@ export function upperWPose(f: number): Pose3 {
   const p = stance({ at, turn, weight: -1, face,
     handR: local(at, turn, 0.7 + 0.1 * Math.sin(f / 4), 0.78 + 0.92 * wave, 0.44), // membalas lambaian
     handL: local(at, turn, -0.58, 0.74, 0.62),
-    head: { turn: 0.2 * Math.sin(f / 33), tilt: 0.06 * Math.sin(f / 20), dy: 0.02 * Math.sin(f / 16) } });
+    head: { turn: 0.3, tilt: 0.08 * wave, dy: 0.03 * wave } }); // gaze turun ke dek membalas lambaian
   p.hips = add(p.hips, sway(f, 11.3)); return p;
 }
 export function upperMPose(f: number): Pose3 {
@@ -268,7 +273,7 @@ export function upperMPose(f: number): Pose3 {
   const p = stance({ at, turn, weight: 1, lean: [0, 0.08], face,
     handR: mix3(local(at, turn, 0.58, 0.76, 0.6), mouthOf(at, turn), sip * 0.85), // kopi
     handL: local(at, turn, -0.58, 0.74, 0.62),
-    head: { turn: 0.32 * Math.sin(f / 47), tilt: 0.05 * Math.sin(f / 26), dy: 0.018 * Math.sin(f / 15 + 1) } });
+    head: { turn: -0.4, tilt: 0.04, dy: 0.018 * Math.sin(f / 15 + 1) } }); // gaze tetap ke laut
   p.hips = add(p.hips, sway(f, 12.6)); return p;
 }
 

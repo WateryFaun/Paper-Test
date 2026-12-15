@@ -26,7 +26,7 @@ export const LOUNGE_B = { at: [-2.05, 0, -0.75] as V3m, seatY: 0.42, w: 0.75 };
 export const SIDE_TABLE = { at: [-3.62, 0, -0.38] as V3m, topY: 0.58, r: 0.24 };
 export const glassAt = (): V3m => [-3.46, SIDE_TABLE.topY + 0.09, -0.27];
 export const bookAt = (): V3m => [LOUNGE_B.at[0], 0.7, LOUNGE_B.at[2]];
-export const UMBRELLA = { at: [-0.95, 0, -2.05] as V3m, topY: 2.8, r: 1.0 }; // tiang timur bangku (matahari timur): kanopi meneduhi bangku, di luar jalur kamera balkon
+export const UMBRELLA = { at: [-0.95, 0, -2.05] as V3m, topY: 2.8, r: 0.8 }; // tiang timur bangku (matahari timur): kanopi meneduhi bangku, di luar jalur kamera balkon
 
 /** kolam foreground kiri (terpotong tepi frame = lapis depan) */
 export const POOL = { at: [-3.7, 0, 5.5] as V3m, w: 3.4, d: 2.1, rimY: 0.34 };
@@ -56,7 +56,7 @@ export const UPPER_W_AT: V3m = [0.7, BALCONY.floor2Y, -4.7];
 export const UPPER_M_AT: V3m = [3.4, BALCONY.floor2Y, -4.7];
 /** titik genggam rel kaca balkon perempuan melambai: rel atas di z=frontZ, tangan di atasnya */
 export const balconyRailGrip = (): V3m => [BALC_W_AT[0] + 0.45, BALCONY.floorY + BALCONY.railTop + 0.03, BALCONY.frontZ - 0.02];
-export const FUNNEL = { at: [-5.7, 0, -7.6] as V3m, baseY: 7.3, r: 1.35, h: 2.9 }; // corong kiri belakang balkon: pita koral masuk frame akhir tanpa subjek mengecil
+export const FUNNEL = { at: [-5.85, 0, -5.55] as V3m, baseY: 3.2, r: 1.05, h: 4.4 }; // corong di casing samping kiri kabin (bukan tertanam di badan kabin): terbaca frame akhir, kepala subjek tetap >=90px
 export const MAST: V3m = [6.0, 0, -4.1];
 export const LIFE_RINGS: V3m[] = [[-6.72, 1.35, 0.4], [6.72, 1.35, 2.6], [-6.72, 1.35, -3.2]];
 export const PLANTERS: V3m[] = [[-6.1, 0, 2.9], [6.15, 0, -3.9], [6.0, 0, 3.4], [6.1, 0, 4.6]]; // tidak ada planter di jalur kamera bangku
@@ -127,8 +127,8 @@ const KEYS: { f: number; pos: V3m; target: V3m; fov: number }[] = [
   { f: 218, pos: [-2.45, 3.9, 1.0],  target: [-4.35, 4.18, -4.55], fov: 39.5 },
   { f: 240, pos: [-2.48, 3.95, 0.85], target: [-4.35, 4.2, -4.55], fov: 40.5 },
   { f: 264, pos: [-2.45, 3.95, 0.9], target: [-4.35, 4.25, -4.6],  fov: 42 },
-  { f: 282, pos: [-2.32, 3.7, 1.1],  target: [-4.28, 4.6, -4.95], fov: 43.5 },
-  { f: 299, pos: [-2.25, 3.55, 1.15], target: [-4.2, 5.12, -5.3],  fov: 45 },
+  { f: 282, pos: [-2.42, 3.62, 0.95], target: [-4.45, 4.62, -5.0], fov: 44 },
+  { f: 299, pos: [-2.35, 3.45, 1.05], target: [-4.55, 4.78, -5.2], fov: 45.5 }, // akhir: corong kiri + subjek tengah kepala ~94px
 ];
 const lerp3 = (a: V3m, b: V3m, t: number): V3m => [a[0] + (b[0] - a[0]) * t, a[1] + (b[1] - a[1]) * t, a[2] + (b[2] - a[2]) * t];
 /** Hermite diskala waktu: kecepatan kamera kontinu antar key berjarak tak seragam */

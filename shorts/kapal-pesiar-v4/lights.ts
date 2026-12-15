@@ -6,14 +6,14 @@ import { palette, mountLight, paintedSky, fog, type Light } from "../../kit/ligh
 import type { SeaColors } from "../../kit/sea";
 
 export const DAY = {
-  sun: [0.68, 0.78, 0.14] as [number, number, number],
-  strength: 3.55, fill: 0.72, warm: "#ffe3b8", soft: 1.6,
+  sun: [0.78, 0.7, 0.1] as [number, number, number],
+  strength: 3.75, fill: 0.6, warm: "#ffe3b8", soft: 1.6,
   skyCol: "#cfe6ff", groundCol: "#ffe2ba",
   skyTop: "#276fd2", horizon: "#e2f2f2", halo: 0.45,
   fog: [90, 900] as [number, number],
   sea: { near: "#045e86", far: "#0a8fb0", crest: "#86ece2", sky: "#2f96dc", horizon: "#a6e6ea",
     foam: "#ffffff", stroke: 1, sunGlint: 0.7, fog: "#c4e6ee", fogD: [220, 1600], warm: 0.1 } as SeaColors,
-  character: { shadow: "#33427e", shadowStrength: 0.58, shadowLength: 1.7,
+  character: { shadow: "#2c386e", shadowStrength: 0.66, shadowLength: 2.0,
     color: "#ffe4c2", ambient: "#dbe7f5" },
 };
 

@@ -67,10 +67,14 @@ export function buildShip(): { g: THREE.Group; flags: THREE.Mesh[] } {
   box(g, MAT.cream, [11.4, 0.35, cabD + 0.5], [0, 9.05, cabZ]);          // atap
   box(g, MAT.teal, [11.4, 0.28, cabD + 0.5], [0, 8.82, cabZ]);
   for (const by of [2.95, 5.85]) box(g, MAT.teal, [11.05, 0.22, 0.1], [0, by, BALCONY.backZ + 0.32]); // pita warna antar tingkat
+  box(g, flatPaint("#fff3d9", 0.5), [3.4, 8.9, 0.06], [3.8, 4.45, BALCONY.backZ + 0.29]); // lapis terang sisi matahari (kanan)
+  for (const fy of [BALCONY.floorY, BALCONY.floor2Y])
+    box(g, flatPaint("#b99a72", 0.7), [10.9, 0.34, 0.08], [0, fy - 0.42, BALCONY.frontZ + 0.04]); // shade bawah lantai balkon: bayangan kontak tingkat
   for (let i = 0; i <= 10; i++) box(g, MAT.cream, [0.07, 8.6, 0.06], [-5.5 + i * 1.1, 4.4, BALCONY.backZ + 0.31]); // seam panel
   for (const floorY of [BALCONY.floorY, BALCONY.floor2Y]) {
     box(g, MAT.deck, [10.9, 0.16, 1.7], [0, floorY - 0.08, BALCONY.frontZ - 0.8]); // lantai balkon
     box(g, MAT.white, [10.9, 0.22, 0.18], [0, floorY - 0.2, BALCONY.frontZ + 0.02]);
+    box(g, MAT.coral, [10.9, 0.09, 0.19], [0, floorY - 0.35, BALCONY.frontZ + 0.02]); // garis koral tepi lantai balkon
     const glass = box(g, MAT.glass, [10.9, 0.62, 0.05], [0, floorY + 0.42, BALCONY.frontZ]);
     glass.castShadow = false;
     cyl(g, MAT.woodDark, 0.06, 0.06, 10.9, [0, floorY + BALCONY.railTop, BALCONY.frontZ], [0, 0, Math.PI / 2]);
@@ -83,6 +87,7 @@ export function buildShip(): { g: THREE.Group; flags: THREE.Mesh[] } {
       box(g, MAT.cream, [0.42, 2.0, 0.13], [x - 0.32, floorY + 1.1, BALCONY.backZ + 0.33]); // tirai
       box(g, new THREE.MeshStandardMaterial({ color: "#ffd9a0", roughness: 0.6 }), [0.4, 1.1, 0.13], [x + 0.3, floorY + 1.35, BALCONY.backZ + 0.33]); // isi kabin hangat
       box(g, MAT.metal, [0.05, 2.15, 0.14], [x, floorY + 1.12, BALCONY.backZ + 0.34]);
+      for (const sx of [-0.85, 0.85]) box(g, i % 2 ? MAT.teal : MAT.coral, [0.3, 2.1, 0.07], [x + sx, floorY + 1.12, BALCONY.backZ + 0.31]); // shutter warna samping pintu
       for (let k = 0; k < 4; k++) box(g, k % 2 ? MAT.white : MAT.coral, [0.36, 0.06, 0.55],
         [x - 0.54 + k * 0.36, floorY + 2.42, BALCONY.backZ + 0.62]);                        // awning kecil tiap pintu
       if (i < 4 && x + 1.1 > -3.2) box(g, MAT.cream, [0.09, 1.15, 1.5], [x + 1.1, floorY + 0.58, BALCONY.frontZ - 0.78]); // sekat, jauh dari subjek
@@ -105,10 +110,14 @@ export function buildShip(): { g: THREE.Group; flags: THREE.Mesh[] } {
   }
   box(g, MAT.teal, [1.1, 2.3, 0.1], [0.1, 1.15, BALCONY.backZ + 0.31]); // pintu tengah
 
-  // ---- cerobong besar di belakang atap ----
-  cyl(g, MAT.white, FUNNEL.r, FUNNEL.r * 1.08, FUNNEL.h, [FUNNEL.at[0], FUNNEL.baseY + FUNNEL.h / 2, FUNNEL.at[2]], [0, 0, 0], 28);
-  cyl(g, MAT.coral, FUNNEL.r * 1.01, FUNNEL.r * 1.01, 0.85, [FUNNEL.at[0], FUNNEL.baseY + FUNNEL.h - 0.45, FUNNEL.at[2]], [0, 0, 0], 28);
-  cyl(g, flatPaint("#333a45", 0.6), FUNNEL.r * 0.92, FUNNEL.r * 0.92, 0.12, [FUNNEL.at[0], FUNNEL.baseY + FUNNEL.h + 0.02, FUNNEL.at[2]], [0, 0, 0], 28);
+  // ---- cerobong besar di casing samping kiri kabin (terbaca frame akhir) ----
+  box(g, MAT.cream, [2.0, FUNNEL.baseY, 2.0], [FUNNEL.at[0], FUNNEL.baseY / 2, FUNNEL.at[2]]); // casing dari dek
+  box(g, MAT.teal, [2.06, 0.3, 2.06], [FUNNEL.at[0], FUNNEL.baseY - 0.15, FUNNEL.at[2]]);
+  for (let i = 0; i < 3; i++) cyl(g, MAT.window, 0.2, 0.2, 0.08, [FUNNEL.at[0] + 1.02, 1.2 + i * 1.3, FUNNEL.at[2]], [0, 0, Math.PI / 2]); // jendela bulat casing
+  cyl(g, MAT.white, FUNNEL.r, FUNNEL.r * 1.1, FUNNEL.h, [FUNNEL.at[0], FUNNEL.baseY + FUNNEL.h / 2, FUNNEL.at[2]], [0, 0, 0], 28);
+  cyl(g, MAT.coral, FUNNEL.r * 1.02, FUNNEL.r * 1.02, 1.0, [FUNNEL.at[0], FUNNEL.baseY + FUNNEL.h - 0.55, FUNNEL.at[2]], [0, 0, 0], 28); // pita koral besar
+  cyl(g, MAT.navy, FUNNEL.r * 1.02, FUNNEL.r * 1.02, 0.32, [FUNNEL.at[0], FUNNEL.baseY + FUNNEL.h - 1.25, FUNNEL.at[2]], [0, 0, 0], 28);
+  cyl(g, flatPaint("#333a45", 0.6), FUNNEL.r * 0.92, FUNNEL.r * 0.92, 0.14, [FUNNEL.at[0], FUNNEL.baseY + FUNNEL.h + 0.03, FUNNEL.at[2]], [0, 0, 0], 28);
   cyl(g, MAT.white, 0.75, 0.85, 2.4, [3.4, 9.6, -9.6], [0, 0, 0], 22); // cerobong kecil
   cyl(g, MAT.navy, 0.76, 0.76, 0.5, [3.4, 10.55, -9.6], [0, 0, 0], 22);
 
@@ -136,6 +145,7 @@ export function buildShip(): { g: THREE.Group; flags: THREE.Mesh[] } {
   bunt([MAST[0], 6.3, MAST[2]], [5.3, 8.9, BALCONY.frontZ], 0.4, 10);
   bunt([MAST[0], 6.3, MAST[2]], [DECK.railX, 1.2, 4.6], 0.5, 12);
   bunt([-6.2, 3.4, -4.2], [-5.3, 8.9, BALCONY.frontZ], 0.4, 12);
+  bunt([FUNNEL.at[0] + 0.8, FUNNEL.baseY + FUNNEL.h - 0.4, FUNNEL.at[2] + 0.6], [-5.3, 8.9, BALCONY.frontZ], 0.35, 8); // bunting corong->atap kabin
   cyl(g, MAT.woodDark, 0.05, 0.08, 3.4, [-6.2, 1.7, -4.2]);
 
   // ---- awning kafe bergaris ----

@@ -4,6 +4,7 @@
 import * as THREE from "three";
 import { ramp } from "../../kit/character/motion";
 import { MAT, box, cyl, sph } from "./ship";
+import { flatPaint } from "../../kit/painted_wood";
 import { TABLE, CAFE, SIDE_TABLE, LOUNGE_A, LOUNGE_B, UMBRELLA, POOL, FG_PLANTER, FG_LAMP,
   PLANTERS, DECK_LAMPS, BEATS, plateWAt, plateMAt, cupAt, glassAt, D_SCALE, type V3m } from "./layout";
 import { eaterWPose, eaterMPose, loungerMPose, readerWPose, waiterPose, railWPose,
@@ -53,14 +54,28 @@ const lounger = (g: THREE.Group, at: V3m, mat: THREE.Material) => {
   const back = box(c, mat, [0.78, 1.2, 0.1], [0, 0.82, -0.66]); back.rotation.x = -0.44; // sandaran rebah menyentuh punggung
   box(c, mat, [0.74, 0.08, 1.6], [0, 0.42, 0.38]);                              // bantalan
   box(c, MAT.white, [0.5, 0.07, 0.9], [0, 0.47, 0.75]);                         // handuk di bagian kaki
+  for (let i = 0; i < 3; i++) box(c, MAT.teal, [0.5, 0.075, 0.13], [0, 0.472, 0.45 + i * 0.3]); // garis handuk
+  for (let i = 0; i < 4; i++) box(c, MAT.white, [0.76, 0.085, 0.1], [0, 0.425, -0.1 + i * 0.42]); // garis bantalan bangku
   for (const dx of [-0.44, 0.44]) box(c, MAT.woodDark, [0.08, 0.07, 0.85], [dx, 0.62, 0.05]); // sandaran tangan
   for (const dx of [-0.36, 0.36]) for (const dz of [-0.3, 1.05])
     cyl(c, MAT.woodDark, 0.035, 0.035, 0.34, [dx, 0.17, dz]);
   const pil = box(c, MAT.white, [0.46, 0.32, 0.13], [0, 1.18, -0.88]); pil.rotation.x = -0.44; // bantal kepala
 };
 
+const contactShadow = (g: THREE.Group, at: V3m, r: number, sy = 1) => {
+  const m = new THREE.Mesh(new THREE.CircleGeometry(r, 24),
+    new THREE.MeshBasicMaterial({ color: "#3a2c4a", transparent: true, opacity: 0.28, depthWrite: false }));
+  m.rotation.x = -Math.PI / 2; m.position.set(at[0] - 0.22, 0.012, at[2] + 0.1); m.scale.set(1.25, sy, 1);
+  m.receiveShadow = true; g.add(m);
+};
 export function buildProps(): THREE.Group {
   const g = new THREE.Group();
+  // runner lorong tengah + bayangan kontak perabot (matahari kanan: bayangan ke kiri)
+  box(g, flatPaint("#2e7f86", 0.8), [0.95, 0.02, 9.5], [0.55, 0.011, 0.6]); // runner lorong sempit
+  for (const dx of [-0.42, 0.42]) box(g, MAT.cream, [0.09, 0.021, 9.5], [0.55 + dx, 0.012, 0.6]);
+  contactShadow(g, TABLE.at, 0.95); contactShadow(g, LOUNGE_A.at, 0.85, 1.9);
+  contactShadow(g, LOUNGE_B.at, 0.85, 1.9); contactShadow(g, CAFE.at, 0.85);
+  contactShadow(g, [UMBRELLA.at[0] - 1.2, 0, UMBRELLA.at[2] + 0.4], 1.25); // bayangan kanopi payung
   // meja makan utama + kursi + hidangan
   roundTable(g, TABLE.at, TABLE.topY, TABLE.r);
   chair(g, [2.45, 0, 2.62], 0.65, MAT.teal);
@@ -76,7 +91,7 @@ export function buildProps(): THREE.Group {
   roundTable(g, SIDE_TABLE.at, SIDE_TABLE.topY, SIDE_TABLE.r);
   cyl(g, MAT.woodDark, 0.045, 0.055, UMBRELLA.topY, [UMBRELLA.at[0], UMBRELLA.topY / 2, UMBRELLA.at[2]]);
   const arm = cyl(g, MAT.woodDark, 0.035, 0.035, 1.5, [UMBRELLA.at[0] - 0.62, UMBRELLA.topY + 0.08, UMBRELLA.at[2] + 0.12], [0, 0, Math.PI / 2 - 0.18]);
-  const UC: V3m = [-2.4, UMBRELLA.topY + 0.28, -2.3]; // kanopi di atas dua bangku, tiang timur di luar frame balkon
+  const UC: V3m = [-3.15, UMBRELLA.topY + 0.28, -3.05]; // kanopi di atas dua bangku, tiang timur di luar frame balkon
   const umb = cyl(g, MAT.coral, 0.07, UMBRELLA.r, 0.46, UC, [0, 0, 0], 12);
   umb.rotation.z = 0.14;
   const umb2 = cyl(g, MAT.white, 0.06, UMBRELLA.r * 0.58, 0.34, [UC[0] + 0.1, UC[1] + 0.2, UC[2]], [0, 0, 0], 12);
@@ -127,7 +142,7 @@ export function buildHandProps(F: number): THREE.Group {
   // gelas pria santai: di meja sebelum diraih, lalu ikut tangan
   const reach = ramp(F, BEATS.glassReach[0], BEATS.glassReach[1]) * (1 - ramp(F, 182, 202));
   const glassHand = m(loungerMPose(F).handR), glassHome = glassAt();
-  const gp: V3m = reach > 0.02 ? [glassHand[0] + 0.23, glassHand[1] + 0.02, glassHand[2] + 0.12] : glassHome; // gelas di sisi genggaman
+  const gp: V3m = reach > 0.02 ? [glassHand[0] + 0.3, glassHand[1] + 0.02, glassHand[2] + 0.16] : glassHome; // gelas di sisi wajah, tidak menutup mata // gelas di sisi genggaman
   cyl(g, MAT.glass, 0.08, 0.065, 0.26, gp, [0, 0, 0], 18);
   cyl(g, new THREE.MeshStandardMaterial({ color: "#f2762e", roughness: 0.3 }), 0.073, 0.06, 0.2,
     [gp[0], gp[1] - 0.02, gp[2]], [0, 0, 0], 18);
@@ -136,7 +151,7 @@ export function buildHandProps(F: number): THREE.Group {
   // buku TERBUKA besar di dua tangan + halaman yang benar-benar berbalik
   const rp = readerWPose(F);
   const bc: V3m = [(m(rp.handL)[0] + m([rp.handR[0], 0, 0])[0]) / 2 - 0.0, 0.82, LOUNGE_B.at[2] + 0.45];
-  const bk = new THREE.Group(); bk.position.set(LOUNGE_B.at[0], 0.64, LOUNGE_B.at[2] + 0.1);
+  const bk = new THREE.Group(); bk.position.set(LOUNGE_B.at[0], 0.64, LOUNGE_B.at[2] + 0.16);
   bk.rotation.x = -0.62; g.add(bk);
   const coverL = box(bk, MAT.navy, [0.26, 0.38, 0.035], [-0.13, 0, -0.02]); coverL.rotation.y = 0.32;
   const coverR = box(bk, MAT.navy, [0.26, 0.38, 0.035], [0.13, 0, -0.02]); coverR.rotation.y = -0.32;
@@ -167,6 +182,13 @@ export function buildHandProps(F: number): THREE.Group {
     [iceHand[0], iceHand[1] + 0.08, iceHand[2]], [Math.PI, 0, 0], 14);
   sph(g, MAT.pink, 0.085, [iceHand[0], iceHand[1] + 0.2, iceHand[2]]);
   sph(g, MAT.white, 0.06, [iceHand[0], iceHand[1] + 0.29, iceHand[2]]);
+  // asap corong: kepulan putih naik + hanyut, fungsi frame (hidup di frame akhir)
+  for (let i = 0; i < 4; i++) {
+    const ph = ((F / 30) * 0.55 + i * 0.25) % 1;
+    const puff = sph(g, new THREE.MeshStandardMaterial({ color: "#ffffff", roughness: 1, transparent: true, opacity: 0.75 - ph * 0.45 }),
+      0.32 + ph * 0.75, [-5.85 - ph * 1.8, 7.75 + ph * 2.0, -5.55 - ph * 0.5], [1.25, 0.75, 1]);
+    puff.castShadow = false;
+  }
   // kopi pria balkon atas
   const coffeeHand = m(upperMPose(F).handR);
   cyl(g, MAT.white, 0.065, 0.05, 0.1, [coffeeHand[0], coffeeHand[1] + 0.04, coffeeHand[2]], [0, 0, 0], 16);
